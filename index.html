@@ -1,0 +1,374 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>สนามคิดเลขเร็ว</title>
+<meta name="claude:search" content="แบบฝึกคิดเลขเร็วแบบจับเวลา สำหรับเตรียมสอบเข้า ม.1 และ ม.4 เลือกระดับ ประเภทโจทย์ ตอบแบบ 4 ตัวเลือกหรือเติมคำตอบ แข่งพร้อมกันได้ 1-4 คนบนจอสัมผัส (mental math speed drill).">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;700&family=Anuphan:wght@400;600;700&display=swap">
+<style>
+/* layout: setup = stacked option rows; game = HUD + 1-4 self-sizing player pads */
+:root{--bg:#eef2fb;--card:#fff;--ink:#15204a;--mute:#5a6489;--line:#ccd5ee;--grid:#dde4f6;--accent:#3346d3;--on:#fff;--ok:#12805c;--bad:#c62f45;
+--p1:#2f55d4;--p2:#c2410c;--p3:#0f766e;--p4:#8b3fb5;
+--num:"Chakra Petch","Anuphan",sans-serif;--body:"Anuphan",system-ui,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0e1330;--card:#19204a;--ink:#eef1ff;--mute:#a3acd4;--line:#343e78;--grid:#171e44;--accent:#8c9bff;--on:#0e1330;--ok:#4fd1a5;--bad:#ff7a8d;--p1:#8ea8ff;--p2:#ffa06b;--p3:#52d6c6;--p4:#d79bf5}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0e1330;--card:#19204a;--ink:#eef1ff;--mute:#a3acd4;--line:#343e78;--grid:#171e44;--accent:#8c9bff;--on:#0e1330;--ok:#4fd1a5;--bad:#ff7a8d;--p1:#8ea8ff;--p2:#ffa06b;--p3:#52d6c6;--p4:#d79bf5}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.scroll{height:100%;overflow-y:auto;background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px}
+.wrap{max-width:760px;margin:0 auto;padding-block:20px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:16px}
+h1{font-family:var(--num);font-size:clamp(28px,7vw,44px);margin:0;line-height:1.2}
+.sub{margin:0;color:var(--mute)}
+fieldset{border:0;margin:0;padding:0;min-width:0}
+legend{font-weight:700;margin-bottom:6px;padding:0}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opts button{flex:1 1 84px;min-height:52px;border:2px solid var(--line);background:var(--card);border-radius:10px;font-weight:600;padding:6px 10px}
+.opts button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--on)}
+.opts small{display:block;font-weight:400;font-size:12px;opacity:.85}
+.hint{font-size:14px;color:var(--mute);margin:6px 0 0}
+.go{min-height:68px;border:0;border-radius:14px;background:var(--ink);color:var(--bg);font:700 26px var(--num)}
+.game{height:100%;display:flex;flex-direction:column;gap:6px;padding:6px max(6px,env(safe-area-inset-right,0px)) 6px max(6px,env(safe-area-inset-left,0px));touch-action:none;overflow:hidden}
+.hud{display:flex;align-items:center;gap:10px;flex:none}
+.clock{font:700 30px var(--num);font-variant-numeric:tabular-nums;min-width:3.4ch;text-align:center}
+.track{flex:1;height:14px;background:var(--line);border-radius:7px;overflow:hidden}
+.fill{height:100%;background:var(--accent);transform-origin:left}
+.hud.low .fill{background:var(--bad)}.hud.low .clock{color:var(--bad)}
+.hud button{min-height:44px;border:2px solid var(--line);background:var(--card);border-radius:10px;padding:0 14px}
+.arena{flex:1;min-height:0;display:grid;gap:6px}
+.pad{--c:var(--p1);container-type:size;background:var(--card);border:3px solid var(--c);border-radius:14px;overflow:hidden;min-width:0;min-height:0}
+.pad.rot{transform:rotate(180deg)}
+.inner{height:100%;display:grid;grid-template-rows:auto minmax(0,1fr) minmax(0,1.25fr);grid-template-areas:"head" "q" "ans";gap:1.5cqmin;padding:2cqmin}
+.ph{grid-area:head;display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:700;color:var(--c);font-size:clamp(13px,4.5cqmin,22px)}
+.ph b{font:700 1.5em var(--num);font-variant-numeric:tabular-nums}
+.qbox{grid-area:q;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1cqmin;min-width:0;overflow:hidden}
+.q{font:700 40px var(--num);white-space:nowrap;line-height:1.5}
+.fb{font-weight:700;min-height:1.5em;font-size:clamp(13px,4.5cqmin,22px)}
+.fb.ok{color:var(--ok)}.fb.bad{color:var(--bad)}
+.ans{grid-area:ans;min-height:0;display:grid;gap:1.5cqmin}
+.ans.ch{grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr}
+.ans.fill-in{grid-template-rows:auto repeat(4,minmax(0,1fr));grid-template-columns:repeat(4,1fr);gap:1cqmin}
+.key{min-width:0;min-height:0;border:2px solid var(--line);border-radius:10px;background:var(--bg);font:700 clamp(17px,8cqmin,44px) var(--num);padding:0;line-height:1.1;touch-action:none}
+.fill-in .key{font-size:clamp(16px,6cqmin,32px)}
+.key:active{background:var(--line)}
+.key.right{background:var(--ok);border-color:var(--ok);color:var(--card)}
+.key.wrong{background:var(--bad);border-color:var(--bad);color:var(--card)}
+.key.send{background:var(--c);border-color:var(--c);color:var(--card)}
+.entry{grid-column:1/-1;border-bottom:3px solid var(--c);text-align:center;font:700 clamp(18px,7cqmin,36px) var(--num);min-height:1.4em;line-height:1.4}
+@container (min-aspect-ratio:5/4){.inner{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);grid-template-areas:"head head" "q ans"}}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;font-size:.72em;line-height:1.15;margin:0 .1em}
+.fr>span:first-child{border-bottom:.09em solid currentColor;padding:0 .2em}
+.fr>span:last-child{padding:0 .2em}
+.neg{display:inline-flex;align-items:center}
+.mat{display:inline-grid;grid-template-columns:auto auto;column-gap:.6em;vertical-align:middle;font-size:.75em;line-height:1.3;padding:0 .3em;border-inline:.1em solid currentColor;border-radius:.4em;text-align:center}
+.rad{border-top:.08em solid currentColor;padding:0 .08em}
+sup,sub{font-size:.6em;line-height:0}
+.cover{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;font:700 34vmin var(--num);background:var(--bg);z-index:5}
+.res{background:var(--card);border:2px solid var(--line);border-left:8px solid var(--c);border-radius:8px;padding:12px 14px}
+.res h2{margin:0;font:700 24px var(--num);color:var(--c)}
+.res p{margin:4px 0 0}
+.res summary{cursor:pointer;min-height:40px;display:flex;align-items:center;font-weight:600}
+.miss{border-top:1px solid var(--line);padding:8px 0;overflow-x:auto;white-space:nowrap;font:500 18px var(--num);line-height:2}
+.row{display:flex;gap:10px;flex-wrap:wrap}.row>*{flex:1 1 200px}
+.ghost{border:2px solid var(--ink);background:var(--card);border-radius:14px;min-height:68px;font-weight:700}
+</style>
+
+<div id="app" style="height:100%"></div>
+
+<script id="engine">
+const ri=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const pick=a=>a[ri(0,a.length-1)];
+const gcd=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b)[a,b]=[b,a%b];return a||1};
+const R=(n,d=1)=>{if(d<0){n=-n;d=-d}const g=gcd(n,d);return{n:n/g+0,d:d/g}};
+const OPS={'+':[1,(a,b)=>R(a.n*b.d+b.n*a.d,a.d*b.d),'+','+'],'-':[1,(a,b)=>R(a.n*b.d-b.n*a.d,a.d*b.d),'−','-'],
+'*':[2,(a,b)=>R(a.n*b.n,a.d*b.d),'×','*'],'/':[2,(a,b)=>R(a.n*b.d,a.d*b.n),'÷','/']};
+const txt=x=>(x<0?'−':'')+Math.abs(x).toLocaleString('en-US',{maximumFractionDigits:6});
+const frac=(a,b)=>`<span class="fr"><span>${a}</span><span>${b}</span></span>`;
+const node=(h,j,v,p=9,neg=false)=>({h,j,v,p,neg});
+const N=x=>node(txt(x),x<0?`(${x})`:`${x}`,R(x),9,x<0);
+const Dc=(k,pl=1)=>node(txt(k/10**pl),`${k/10**pl}`,R(k,10**pl));
+const F=(a,b)=>node(frac(a,b),`(${a}/${b})`,R(a,b));
+const par=a=>node(`(${a.h})`,`(${a.j})`,a.v);
+function bin(o,a,b){const[p,f,s,js]=OPS[o];
+ if(a.p<p)a=par(a);
+ if(b.p<p||(b.p===p&&(o==='-'||o==='/'))||b.neg)b=par(b);
+ return node(`${a.h} ${s} ${b.h}`,`${a.j} ${js} ${b.j}`,f(a.v,b.v),p)}
+const add=(...x)=>x.reduce((a,b)=>bin('+',a,b)),sub=(a,b)=>bin('-',a,b),mul=(a,b)=>bin('*',a,b),div=(a,b)=>bin('/',a,b);
+function pw(a,e){if(a.neg||a.p<9||a.v.d!==1)a=par(a);return node(`${a.h}<sup>${txt(e)}</sup>`,`(${a.j})**(${e})`,e>=0?R(a.v.n**e,a.v.d**e):R(a.v.d**-e,a.v.n**-e),3)}
+const rt=x=>node(`√<span class="rad">${txt(x)}</span>`,`Math.sqrt(${x})`,R(Math.round(Math.sqrt(x))));
+const E=(e,dec)=>({h:`${e.h} = ?`,j:e.j,v:e.v,dec:!!dec});
+const Q=(h,j,v,dec)=>({h,j,v:typeof v==='number'?R(v):v,dec:!!dec});
+
+/* shared pieces */
+const two=(lo,hi,f)=>E(f(N(ri(lo,hi)),N(ri(lo,hi))));
+const exactDiv=(q1,q2,b1,b2)=>{const b=ri(b1,b2);return E(div(N(b*ri(q1,q2)),N(b)))};
+const sq=(lo,hi)=>ri(lo,hi)**2;
+const fact=n=>n<2?1:n*fact(n-1);
+const Cn=(n,r)=>fact(n)/fact(r)/fact(n-r);
+const jf=n=>Array.from({length:n},(_,i)=>i+1).join('*');
+const sint=(a,b)=>pick([-1,1])*ri(a,b);
+const prop=()=>{const d=pick([2,3,4,5,6,8,9,10,12]);return F(ri(1,d-1),d)};
+const logv=()=>{const b=pick([2,3,5]),k=ri(1,b===2?7:b===3?5:4);return{b,k,h:`log<sub>${b}</sub> ${b**k}`,j:`(Math.log(${b**k})/Math.log(${b}))`}};
+function lin(big){const x=big?sint(2,15):ri(2,20),a=ri(2,9),b=sint(1,30),c=a*x+b;
+ return Q(`${a}x ${b<0?'−':'+'} ${Math.abs(b)} = ${txt(c)}, x = ?`,`(${c}-(${b}))/${a}`,x)}
+function quad(){const r=ri(1,9),s=ri(1,9),S=r+s,P=r*s;
+ return Q(`x² − ${S}x + ${P} = 0<br>ผลบวกกำลังสองของคำตอบ = ?`,`${r}**2+${s}**2`,r*r+s*s)}
+
+const G=[
+/* 0: G1-G3 */
+{'+':[()=>two(3,99,add),()=>two(100,499,add)],
+ '-':[()=>{const a=ri(12,199);return E(sub(N(a),N(ri(3,a-1))))}],
+ '*':[()=>two(2,12,mul),()=>E(mul(N(ri(11,30)),N(ri(2,5))))],
+ '/':[()=>exactDiv(2,12,2,12)],
+ m:[()=>{const a=ri(10,60),b=ri(10,60);return E(sub(add(N(a),N(b)),N(ri(1,a))))},
+    ()=>E(add(mul(N(ri(2,9)),N(ri(2,9))),N(ri(1,30)))),
+    ()=>{const b=ri(2,9);return E(add(div(N(b*ri(2,10)),N(b)),N(ri(2,30))))}]},
+/* 1: G4-G6 */
+{'+':[()=>two(125,4999,add),()=>E(add(N(ri(15,99)),N(ri(15,99)),N(ri(15,99)))),()=>E(add(Dc(ri(11,199)),Dc(ri(11,199))),1)],
+ '-':[()=>{const a=ri(500,5000);return E(sub(N(a),N(ri(101,a-1))))},()=>{const a=ri(100,300);return E(sub(Dc(a),Dc(ri(11,a-1))),1)}],
+ '*':[()=>E(mul(N(ri(12,99)),N(ri(3,9)))),()=>two(11,25,mul),()=>E(mul(N(ri(3,48)),N(pick([25,50,99,101]))))],
+ '/':[()=>exactDiv(12,150,3,9),()=>exactDiv(11,40,11,25)],
+ m:[()=>E(add(N(ri(10,90)),mul(N(ri(3,15)),N(ri(3,12))))),
+    ()=>{const c=ri(3,12),q=ri(4,20),b=ri(5,60);return E(div(sub(N(c*q+b),N(b)),N(c)))},
+    ()=>E(sub(mul(add(N(ri(3,20)),N(ri(3,20))),N(ri(3,9))),N(ri(2,25))))]},
+/* 2: G6+ (สอบเข้า ม.1) */
+{'+':[()=>E(add(prop(),prop())),()=>E(add(Dc(ri(105,999),2),Dc(ri(11,199))),1),()=>E(add(N(ri(198,999)),N(ri(198,999)),N(ri(198,999)))),
+    ()=>{const n=pick([10,20,30,40,50,100]);return Q(`1 + 2 + 3 + … + ${n} = ?`,jf(n).replace(/\*/g,'+'),n*(n+1)/2)}],
+ '-':[()=>{const a=prop(),b=prop();return a.v.n*b.v.d>=b.v.n*a.v.d?E(sub(a,b)):E(sub(b,a))},()=>{const a=ri(2,20),b=ri(105,a*100-1);return E(sub(N(a),Dc(b,2)),1)},
+    ()=>E(sub(N(pick([1000,5000,10000])),N(ri(123,987))))],
+ '*':[()=>E(mul(prop(),prop())),()=>E(mul(Dc(ri(3,99)),Dc(ri(2,25))),1),()=>E(mul(N(pick([25,125,99,101,11])),N(ri(12,96)))),
+    ()=>{const p=pick([5,10,15,20,25,40,60,75]),n=20*ri(3,40);return Q(`${p}% ของ ${txt(n)} = ?`,`${p}/100*${n}`,p*n/100)}],
+ '/':[()=>E(div(prop(),prop())),()=>{const b=ri(2,25),q=ri(3,60);return E(div(Dc(b*q),Dc(b)),1)},()=>exactDiv(25,250,12,48)],
+ m:[()=>{const a=ri(12,89),b=ri(11,89);return E(add(mul(N(a),N(b)),mul(N(a),N(100-b))))},
+    ()=>{const c=ri(3,12),q=ri(3,15);return E(sub(add(N(ri(20,90)),mul(N(ri(6,19)),N(ri(3,9)))),div(N(c*q),N(c))))},
+    ()=>E(mul(add(F(1,pick([2,4])),F(1,pick([3,6]))),N(12*ri(2,9)))),
+    ()=>{const a=ri(2,12),b=ri(2,12),c=ri(2,9);return E(mul(N(c),sub(N(a*b+ri(10,40)),mul(N(a),N(b)))))},
+    ()=>{const g=ri(3,15),[x,y]=pick([[2,3],[3,4],[3,5],[4,5],[5,6]]),L=Math.random()<.5;
+      return Q(`${L?'ค.ร.น.':'ห.ร.ม.'} ของ ${g*x} และ ${g*y} = ?`,L?`${g*x*y}`:`${g}`,L?g*x*y:g)}]},
+/* 3: G7-G9 */
+{'+':[()=>E(add(N(sint(15,200)),N(sint(15,200)),N(sint(15,200)))),()=>E(add(rt(sq(4,25)),rt(sq(4,25)))),()=>E(add(pw(N(ri(3,15)),2),pw(N(ri(2,6)),3)))],
+ '-':[()=>E(sub(N(sint(20,300)),N(-ri(20,300)))),()=>E(sub(pw(N(ri(8,20)),2),pw(N(ri(2,12)),2))),()=>E(sub(rt(sq(8,30)),N(ri(15,60))))],
+ '*':[()=>E(mul(N(-ri(3,25)),N(sint(3,15)))),()=>E(mul(pw(N(2),ri(2,6)),pw(N(pick([3,5])),2))),()=>E(mul(rt(sq(3,15)),rt(sq(3,15))))],
+ '/':[()=>{const b=sint(3,18);return E(div(N(b*sint(6,45)),N(b)))},()=>{const a=pick([2,3,5]),m=ri(5,9);return E(div(pw(N(a),m),pw(N(a),m-ri(2,4))))}],
+ m:[()=>E(add(N(sint(10,60)),mul(N(-ri(3,12)),N(sint(3,12))))),
+    ()=>E(sub(pw(N(-ri(3,9)),2),mul(N(ri(2,9)),rt(sq(3,12))))),
+    ()=>lin(true),()=>lin(true),
+    ()=>E(div(sub(pw(N(ri(11,20)),2),pw(N(10),2)),N(1)))]},
+/* 4: G9+ (สอบเข้า ม.4) */
+{'+':[()=>{const k=pick([2,3,5]),a=ri(2,7),b=ri(2,7);return Q(`√<span class="rad">${k*a*a}</span> × √<span class="rad">${k}</span> + √<span class="rad">${k*b*b}</span> × √<span class="rad">${k}</span> = ?`,`Math.sqrt(${k*a*a})*Math.sqrt(${k})+Math.sqrt(${k*b*b})*Math.sqrt(${k})`,k*a+k*b)},
+    ()=>{const n=ri(8,30);return Q(`1 + 3 + 5 + … + ${2*n-1} = ?`,Array.from({length:n},(_,i)=>2*i+1).join('+'),n*n)},
+    ()=>E(add(pw(N(2),-ri(1,3)),pw(N(2),-ri(1,4))))],
+ '-':[()=>{const a=ri(51,99),b=100-a;return E(sub(pw(N(a),2),pw(N(b),2)))},()=>{const a=ri(26,75);return E(sub(pw(N(a),2),pw(N(a-ri(1,3)),2)))},()=>E(sub(pw(N(3),-1),pw(N(6),-1)))],
+ '*':[()=>{const a=pick([30,40,50,60,70,80,90,100]),d=ri(1,6);return E(mul(N(a-d),N(a+d)))},
+    ()=>{const k=pick([2,3,5,6,7]),a=ri(2,6),b=ri(2,6);return Q(`√<span class="rad">${k*a*a}</span> × √<span class="rad">${k*b*b}</span> = ?`,`Math.sqrt(${k*a*a})*Math.sqrt(${k*b*b})`,k*a*b)},
+    ()=>E(pw(N(ri(21,65)),2))],
+ '/':[()=>{const m=ri(6,12),k=ri(2,5);return E(div(pw(N(4),m),pw(N(2),2*m-k)))},
+    ()=>{const k=pick([2,3,5,7]),a=ri(2,9),b=ri(2,5);return Q(`√<span class="rad">${k*a*a*b*b}</span> ÷ √<span class="rad">${k*b*b}</span> = ?`,`Math.sqrt(${k*a*a*b*b})/Math.sqrt(${k*b*b})`,a)},
+    ()=>{const a=ri(12,60),b=ri(2,11);return E(div(sub(pw(N(a),2),pw(N(b),2)),N(a-b)))}],
+ m:[quad,()=>lin(true),
+    ()=>{const x=ri(4,12),y=ri(1,x-1);return Q(`x + y = ${x+y}, x − y = ${x-y}<br>xy = ?`,`${x}*${y}`,x*y)},
+    ()=>{const s=ri(5,12),p=ri(2,15);return Q(`a + b = ${s}, ab = ${p}<br>a² + b² = ?`,`${s}**2-2*${p}`,s*s-2*p)},
+    ()=>{const x=ri(2,9),k=ri(1,3);return Q(`2<sup>x+${k}</sup> = ${2**(x+k)}, x = ?`,`Math.log2(${2**(x+k)})-${k}`,x)}]},
+/* 5: G10-G12 */
+{'+':[()=>{const a=logv(),b=logv();return Q(`${a.h} + ${b.h} = ?`,`${a.j}+${b.j}`,a.k+b.k)},
+    ()=>{const n=ri(5,12),a=ri(2,6),b=ri(-3,5);return Q(`Σ<sub>k=1</sub><sup>${n}</sup> (${a}k ${b<0?'−':'+'} ${Math.abs(b)}) = ?`,Array.from({length:n},(_,i)=>`(${a*(i+1)+b})`).join('+'),a*n*(n+1)/2+b*n)},
+    ()=>{const a=pick([8,27,64,125]),r=Math.round(Math.cbrt(a)),b=sq(3,12);return Q(`${a}<sup>2/3</sup> + ${b}<sup>1/2</sup> = ?`,`Math.cbrt(${a})**2+Math.sqrt(${b})`,r*r+Math.sqrt(b))}],
+ '-':[()=>{const a=logv(),b=logv();return Q(`${a.h} − ${b.h} = ?`,`${a.j}-${b.j}`,a.k-b.k)},
+    ()=>{const a=ri(3,30),b=a+ri(3,30),c=ri(2,20);return Q(`|${a} − ${b}| − |−${c}| = ?`,`Math.abs(${a}-${b})-Math.abs(-${c})`,Math.abs(a-b)-c)}],
+ '*':[()=>{const a=logv(),b=logv();return Q(`(${a.h}) × (${b.h}) = ?`,`${a.j}*${b.j}`,a.k*b.k)},
+    ()=>{const n=ri(5,10),r=ri(2,3);return Q(`C(${n}, ${r}) = ?`,`(${jf(n)})/(${jf(r)})/(${jf(n-r)})`,Cn(n,r))}],
+ '/':[()=>{const n=ri(6,10),k=ri(2,3);return Q(`${frac(n+'!',(n-k)+'!')} = ?`,`(${jf(n)})/(${jf(n-k)})`,fact(n)/fact(n-k))},
+    ()=>{const b=pick([2,3,5]),m=ri(2,4),k=ri(2,3);return Q(`log ${b**(m*k)} ÷ log ${b**m} = ?`,`Math.log(${b**(m*k)})/Math.log(${b**m})`,k)}],
+ m:[quad,()=>{const a=ri(2,15),d=ri(2,9),n=ri(8,25);return Q(`ลำดับเลขคณิต ${a}, ${a+d}, ${a+2*d}, …<br>พจน์ที่ ${n} = ?`,`${a}+(${n}-1)*${d}`,a+(n-1)*d)},
+    ()=>{const a=ri(2,6),r=pick([2,3]),n=ri(4,6);return Q(`ลำดับเรขาคณิต ${a}, ${a*r}, ${a*r*r}, …<br>พจน์ที่ ${n} = ?`,`${a}*${r}**(${n}-1)`,a*r**(n-1))},
+    ()=>{const a=sint(2,7),b=sint(2,9),x=sint(2,6);return Q(`f(x) = x² ${a<0?'−':'+'} ${Math.abs(a)}x ${b<0?'−':'+'} ${Math.abs(b)}<br>f(${txt(x)}) = ?`,`(${x})**2+(${a})*(${x})+(${b})`,x*x+a*x+b)}]},
+/* 6: G12+ */
+{'+':[()=>{const n=ri(5,10);return Q(`Σ<sub>k=1</sub><sup>${n}</sup> k² = ?`,Array.from({length:n},(_,i)=>`${i+1}**2`).join('+'),n*(n+1)*(2*n+1)/6)},
+    ()=>{const d=pick([2,3,4,5]),a=ri(2,20);return Q(`ผลบวกอนุกรมอนันต์<br>${a} + ${frac(a,d)} + ${frac(a,d*d)} + … = ?`,`${a}/(1-1/${d})`,R(a*d,d-1))}],
+ '-':[()=>{const [a,b,c,d]=[sint(2,9),sint(2,9),sint(2,9),sint(2,9)],m=()=>`<span class="mat">${[a,b,c,d].map(x=>`<span>${txt(x)}</span>`).join('')}</span>`;
+     return Q(`det ${m()} = ?`,`(${a})*(${d})-(${b})*(${c})`,a*d-b*c)},
+    ()=>{const n=ri(7,11);return Q(`C(${n}, 3) − C(${n-1}, 2) = ?`,`${n}*${n-1}*${n-2}/6-${n-1}*${n-2}/2`,Cn(n,3)-Cn(n-1,2))}],
+ '*':[()=>{const a=sint(1,9),b=sint(1,9),c=sint(1,9),d=sint(1,9),z=(x,y)=>`(${txt(x)} ${y<0?'−':'+'} ${Math.abs(y)}i)`;
+     return Q(`ส่วนจริงของ ${z(a,b)}${z(c,d)} = ?`,`(${a})*(${c})-(${b})*(${d})`,a*c-b*d)},
+    ()=>{const n=ri(5,9),r=ri(2,3);return Q(`P(${n}, ${r}) = ?`,`(${jf(n)})/(${jf(n-r)})`,fact(n)/fact(n-r))}],
+ '/':[()=>{const a=ri(2,15);return Q(`lim<sub>x→${a}</sub> ${frac('x² − '+a*a,'x − '+a)} = ?`,`2*${a}`,2*a)},
+    ()=>{const a=ri(2,12),b=ri(2,12),c=ri(2,9);return Q(`lim<sub>x→∞</sub> ${frac(`${a}x² + ${b}`,`${c}x² − 1`)} = ?`,`${a}/${c}`,R(a,c))}],
+ m:[()=>{const a=ri(2,6),b=sint(2,9),x=sint(1,4);return Q(`f(x) = ${a}x³ ${b<0?'−':'+'} ${Math.abs(b)}x<br>f′(${txt(x)}) = ?`,`3*${a}*(${x})**2+(${b})`,3*a*x*x+b)},
+    ()=>{const a=ri(1,4),b=ri(1,9),n=ri(2,6);return Q(`∫<sub>0</sub><sup>${n}</sup> (${3*a}x² + ${2*b}x) dx = ?`,`${a}*${n}**3+${b}*${n}**2`,a*n**3+b*n*n)},
+    ()=>{const [x,y,z]=pick([[3,4,5],[5,12,13],[8,15,17],[7,24,25]]),k=ri(1,4);return Q(`| ${x*k} + ${y*k}i | = ?`,`Math.hypot(${x*k},${y*k})`,z*k)},quad]}
+];
+
+const same=(a,b)=>a.n===b.n&&a.d===b.d;
+function fmt(v,dec){
+ if(v.d===1)return txt(v.n);
+ if(dec)return txt(v.n/v.d);
+ return (v.n<0?'<span class="neg">−':'')+frac(Math.abs(v.n),v.d)+(v.n<0?'</span>':'');
+}
+function choices(q,level){
+ const{n,d}=q.v,c=[];
+ if(d===1){const near=[n+1,n-1,n+2,n-2,n+10,n-10];if(Math.abs(n)>150)near.push(n+100,n-100);
+  if(level>=3&&n)near.push(-n,-n);const s=String(Math.abs(n));
+  if(s.length>1){const w=Number(s.slice(0,-2)+s.at(-1)+s.at(-2));near.push(n<0?-w:w)}
+  near.forEach(x=>c.push(R(x)))}
+ else if(q.dec){const places=String(Math.abs(n/d)).split('.')[1].length,u=10**places,k=Math.round(n/d*u);
+  [k+1,k-1,k+10,k-10,k*10,k+u,k-u].forEach(x=>c.push(R(x,u)));c.push(R(k,u*10))}
+ else c.push(R(n+1,d),R(n-1,d),R(n,d+1),R(n+2,d),R(d,n),R(n+d,d),R(n,d*2),R(n*2,d));
+ const out=[q.v],pool=c.filter(x=>level>=3||n<0||x.n>=0);
+ while(out.length<4){
+  let x=pool.length?pool.splice(ri(0,pool.length-1),1)[0]:R(n+d*ri(3,30),d);
+  if(!out.some(y=>same(x,y)))out.push(x)}
+ for(let i=3;i>0;i--){const k=ri(0,i);[out[i],out[k]]=[out[k],out[i]]}
+ return out;
+}
+const make=(level,op)=>pick(G[level][op])();
+</script>
+
+<script>
+const LEVELS=[['G1-G3','ป.1–3'],['G4-G6','ป.4–6'],['G6+','สอบเข้า ม.1'],['G7-G9','ม.1–3'],['G9+','สอบเข้า ม.4'],['G10-G12','ม.4–6'],['G12+','ท้าทาย']];
+const SET={
+ time:['เวลา',[[30,'30 วิ'],[60,'60 วิ'],[90,'90 วิ'],[120,'2 นาที'],[180,'3 นาที'],[300,'5 นาที']]],
+ op:['ประเภทโจทย์',[['+','บวก'],['-','ลบ'],['*','คูณ'],['/','หาร'],['m','ระคน','ผสมหลายแบบ']]],
+ level:['ระดับความยาก',LEVELS.map((l,i)=>[i,l[0],l[1]])],
+ mode:['วิธีตอบ',[['choice','4 ตัวเลือก'],['fill','เติมคำตอบ']]],
+ players:['ผู้แข่งขัน',[[1,'1 คน'],[2,'2 คน'],[3,'3 คน'],[4,'4 คน']]],
+ face:['การวางจอเมื่อแข่งหลายคน',[[false,'หันทางเดียวกัน'],[true,'นั่งตรงข้ามกัน','วางแท็บเล็ตบนโต๊ะ']]]
+};
+let cfg={time:90,op:'m',level:2,mode:'choice',players:1,face:false};
+try{const s=JSON.parse(localStorage.getItem('mm-cfg'));for(const k in s||{})if(SET[k]&&SET[k][1].some(o=>o[0]===s[k]))cfg[k]=s[k]}catch(e){}
+const app=document.getElementById('app');
+let game=null;
+const el=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e};
+const tap=(b,f)=>{b.type='button';b.addEventListener('pointerdown',e=>{if(e.button)return;e.preventDefault();f()});b.addEventListener('click',e=>{if(e.detail===0)f()})};
+const bestKey=()=>'mm-best-'+[cfg.time,cfg.op,cfg.level,cfg.mode].join('');
+
+function setup(){
+ stop();
+ const s=el('div','scroll'),w=el('div','wrap');s.append(w);
+ w.append(el('div','',`<h1>สนามคิดเลขเร็ว</h1><p class="sub">ซ้อมสอบเข้า ม.1 และ ม.4 สุ่มโจทย์ใหม่ทุกรอบ ทำซ้ำได้ไม่จำกัด</p>`));
+ for(const k in SET){
+  const f=el('fieldset'),o=el('div','opts');f.append(el('legend','',SET[k][0]),o);
+  for(const[v,label,small] of SET[k][1]){
+   const b=el('button','',label+(small?`<small>${small}</small>`:''));b.type='button';
+   b.setAttribute('aria-pressed',cfg[k]===v);
+   b.onclick=()=>{cfg[k]=v;try{localStorage.setItem('mm-cfg',JSON.stringify(cfg))}catch(e){}
+    [...o.children].forEach(x=>x.setAttribute('aria-pressed',x===b));sync()};
+   o.append(b)}
+  if(k==='face')f.id='faceSet';
+  w.append(f)}
+ const best=el('p','hint'),go=el('button','go','เริ่มจับเวลา');go.type='button';go.onclick=start;
+ w.append(go,best);app.replaceChildren(s);
+ function sync(){w.querySelector('#faceSet').hidden=cfg.players<2;let b=null;try{b=localStorage.getItem(bestKey())}catch(e){}
+  best.textContent=cfg.players===1&&b?`สถิติดีที่สุดของการตั้งค่านี้บนเครื่องนี้: ${b} ข้อ`:''}
+ sync();
+}
+
+function stop(){if(game){clearInterval(game.iv);game.timers.forEach(clearTimeout);removeEventListener('resize',game.fit);game=null}}
+const later=(f,ms)=>game.timers.push(setTimeout(f,ms));
+const question=i=>{while(game.qs.length<=i){let q,n=0;do q=make(cfg.level,cfg.op);while(n++<8&&game.qs.slice(-12).some(o=>o.h===q.h));game.qs.push(q)}return game.qs[i]};
+
+function start(){
+ stop();
+ game={qs:[],timers:[],players:[],live:false};
+ const root=el('div','game'),hud=el('div','hud'),arena=el('div','arena'),clock=el('div','clock'),track=el('div','track'),fill=el('div','fill'),quit=el('button','','ออก');
+ track.append(fill);hud.append(clock,track,quit);
+ let armed=false;tap(quit,()=>{if(armed)return setup();armed=true;quit.textContent='แตะอีกครั้งเพื่อออก';later(()=>{armed=false;quit.textContent='ออก'},2000)});
+ const n=cfg.players,face=cfg.face&&n>1;
+ for(let i=0;i<n;i++)game.players.push(makePlayer(i,arena));
+ if(face)game.players.forEach((p,i)=>{if(i<(n===4?2:n-1))p.pad.classList.add('rot')});
+ root.append(hud,arena);app.replaceChildren(root);
+ game.fit=()=>{const land=innerWidth>innerHeight;let c=1,r=1;
+  if(n===2){if(face||!land)r=2;else c=2}
+  if(n===3){if(face){c=2;r=2}else if(land)c=3;else r=3}
+  if(n===4){c=2;r=2}
+  arena.style.gridTemplateColumns=`repeat(${c},minmax(0,1fr))`;arena.style.gridTemplateRows=`repeat(${r},minmax(0,1fr))`;
+  if(n===3&&face)game.players[2].pad.style.gridColumn='1 / -1';
+  game.players.forEach(fitQ)};
+ addEventListener('resize',game.fit);
+ const show=ms=>{const s=Math.ceil(ms/1000);clock.textContent=s>=60?`${s/60|0}:${String(s%60).padStart(2,'0')}`:s;fill.style.transform=`scaleX(${ms/(cfg.time*1000)})`;hud.classList.toggle('low',s<=10)};
+ show(cfg.time*1000);
+ game.players.forEach(render);game.fit();
+ const cover=el('div','cover','3');root.append(cover);
+ let k=3;const count=()=>{if(--k>0){cover.textContent=k;later(count,700);return}
+  cover.remove();game.live=true;const end=Date.now()+cfg.time*1000;
+  game.iv=setInterval(()=>{const left=Math.max(0,end-Date.now());show(left);if(!left){game.live=false;clearInterval(game.iv);finish()}},100)};
+ later(count,700);
+}
+
+function makePlayer(i,arena){
+ const pad=el('section','pad'),inner=el('div','inner'),ph=el('div','ph',`<span>ผู้เล่น ${i+1}</span><span>ถูก <b>0</b></span>`),
+ box=el('div','qbox'),q=el('div','q'),fb=el('div','fb'),ans=el('div','ans');
+ pad.style.setProperty('--c',`var(--p${i+1})`);box.append(q,fb);inner.append(ph,box,ans);pad.append(inner);arena.append(pad);
+ return{i,pad,q,box,fb,ans,score:ph.querySelector('b'),at:0,right:0,wrong:0,streak:0,miss:[],entry:'',lock:false};
+}
+function fitQ(p){
+ let s=Math.max(16,Math.min(p.box.clientWidth/7,p.box.clientHeight/3.2,76));p.q.style.fontSize=s+'px';
+ while(s>11&&(p.q.scrollWidth>p.box.clientWidth-4||p.q.offsetHeight>p.box.clientHeight-p.fb.offsetHeight))p.q.style.fontSize=(s-=2)+'px';
+}
+function render(p){
+ const q=question(p.at);p.lock=false;p.entry='';p.q.innerHTML=q.h;p.fb.textContent='';p.fb.className='fb';
+ p.ans.replaceChildren();
+ if(cfg.mode==='choice'){
+  p.ans.className='ans ch';
+  p.opts=choices(q,cfg.level).map(v=>{const b=el('button','key',fmt(v,q.dec));tap(b,()=>answer(p,v,b));p.ans.append(b);return{v,b}});
+ }else{
+  p.ans.className='ans fill-in';p.out=el('div','entry','');p.ans.append(p.out);
+  for(const k of ['7','8','9','⌫','4','5','6','ล้าง','1','2','3','−','0','.','/','ตอบ']){
+   const b=el('button','key'+(k==='ตอบ'?' send':''),k);tap(b,()=>press(p,k));p.ans.append(b)}
+ }
+ fitQ(p);
+}
+function parse(s){
+ const m=s.replace('−','-').match(/^(-?)(\d*\.?\d+|\d+\.)(?:\/(\d+))?$/);if(!m)return null;
+ const dp=(m[2].split('.')[1]||'').length,num=Math.round(Number(m[2])*10**dp),den=10**dp*(m[3]?Number(m[3]):1);
+ return den?R(m[1]?-num:num,den):null;
+}
+function press(p,k){
+ if(!game||!game.live||p.lock)return;
+ if(k==='ตอบ'){const v=parse(p.entry);if(!v){p.fb.textContent=p.entry?'รูปแบบตัวเลขไม่ถูกต้อง':'ใส่คำตอบก่อน';return}return answer(p,v)}
+ if(k==='⌫')p.entry=p.entry.slice(0,-1);
+ else if(k==='ล้าง')p.entry='';
+ else if(k==='−')p.entry=p.entry.startsWith('−')?p.entry.slice(1):'−'+p.entry;
+ else if(p.entry.length<12)p.entry+=k;
+ p.fb.textContent='';p.out.textContent=p.entry;
+}
+function answer(p,v,btn){
+ if(!game||!game.live||p.lock)return;p.lock=true;
+ const q=question(p.at),ok=same(v,q.v);
+ if(ok){p.right++;p.streak++;p.fb.textContent=p.streak>=3?`ถูก! ติดกัน ${p.streak} ข้อ`:'ถูก!'}
+ else{p.wrong++;p.streak=0;p.miss.push({q,v});p.fb.innerHTML=`ผิด คำตอบคือ ${fmt(q.v,q.dec)}`}
+ p.fb.className='fb '+(ok?'ok':'bad');p.score.textContent=p.right;
+ if(btn){btn.classList.add(ok?'right':'wrong');if(!ok)p.opts.find(o=>same(o.v,q.v)).b.classList.add('right')}
+ later(()=>{p.at++;render(p)},ok?250:1400);
+}
+addEventListener('keydown',e=>{
+ if(!game||cfg.players!==1||e.repeat||e.ctrlKey||e.metaKey)return;const p=game.players[0];
+ if(cfg.mode==='choice'){const o=p.opts[Number(e.key)-1];if(o)answer(p,o.v,o.b);return}
+ const k=/^[0-9./]$/.test(e.key)?e.key:{Enter:'ตอบ',Backspace:'⌫','-':'−',Escape:'ล้าง'}[e.key];
+ if(k){e.preventDefault();press(p,k)}
+});
+
+function finish(){
+ const ps=game.players,dec=ps.slice(),multi=ps.length>1;
+ const cover=el('div','cover','<span style="font-size:14vmin">หมดเวลา</span>');app.firstChild.append(cover);
+ later(()=>{
+  stop();
+  const s=el('div','scroll'),w=el('div','wrap');s.append(w);
+  let head='หมดเวลา';
+  if(multi){dec.sort((a,b)=>b.right-a.right||a.wrong-b.wrong);
+   const top=dec.filter(p=>p.right===dec[0].right&&p.wrong===dec[0].wrong);
+   head=top.length>1?`เสมอกัน: ผู้เล่น ${top.map(p=>p.i+1).join(', ')}`:`ผู้เล่น ${dec[0].i+1} ชนะ`}
+  w.append(el('h1','',head),el('p','sub',`${LEVELS[cfg.level][0]} · ${SET.op[1].find(o=>o[0]===cfg.op)[1]} · ${cfg.time} วินาที`));
+  for(const p of dec){
+   const total=p.right+p.wrong,c=el('div','res');c.style.setProperty('--c',`var(--p${p.i+1})`);
+   c.innerHTML=`<h2>${multi?`ผู้เล่น ${p.i+1} · `:''}ถูก ${p.right} ข้อ</h2><p>ตอบ ${total} ข้อ · ผิด ${p.wrong} · แม่นยำ ${total?Math.round(p.right*100/total):0}%${p.right?` · เฉลี่ย ${(cfg.time/p.right).toFixed(1)} วิ ต่อข้อที่ถูก`:''}</p>`;
+   if(p.miss.length){const d=el('details');d.open=!multi;d.append(el('summary','',`ทบทวนข้อที่ผิด (${p.miss.length})`));
+    p.miss.forEach(m=>d.append(el('div','miss',`${m.q.h.replace(/<br>/g,' · ')}<br>ตอบ <span style="color:var(--bad)">${fmt(m.v,m.q.dec)}</span> เฉลย <span style="color:var(--ok)">${fmt(m.q.v,m.q.dec)}</span>`)));c.append(d)}
+   w.append(c)}
+  if(!multi){try{const b=Number(localStorage.getItem(bestKey())||0);if(ps[0].right>b){localStorage.setItem(bestKey(),ps[0].right);if(b)w.append(el('p','',`ทำลายสถิติเดิม ${b} ข้อ`))}}catch(e){}}
+  const row=el('div','row'),again=el('button','go','เล่นอีกรอบ'),back=el('button','ghost','เปลี่ยนการตั้งค่า');
+  again.type=back.type='button';again.onclick=start;back.onclick=setup;row.append(again,back);w.append(row);app.replaceChildren(s);
+ },1200);
+}
+setup();
+</script>
+
+</body></html>

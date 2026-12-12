@@ -1,0 +1,2394 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>แบบฝึกหัดคิดเลขเร็ว — เตรียมสอบเข้า ม.1 โครงการพิเศษ ถึง เตรียมอุดมฯ</title>
+  <style>
+    :root {
+      --bg: #f4f6fa;
+      --surface: #ffffff;
+      --surface-subtle: #f8fafc;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --ink: #0f172a;
+      --muted: #475569;
+      --subtle: #64748b;
+
+      --brand: #1d4ed8;
+      --brand-hover: #1e40af;
+      --brand-soft: #eff6ff;
+      --brand-border: #bfdbfe;
+      --brand-ink: #ffffff;
+
+      --ok: #15803d;
+      --ok-bg: #dcfce7;
+      --ok-border: #86efac;
+
+      --err: #b91c1c;
+      --err-bg: #fee2e2;
+      --err-border: #fca5a5;
+
+      --p1: #2563eb;
+      --p1-soft: #eff6ff;
+      --p2: #0d9488;
+      --p2-soft: #f0fdfa;
+      --p3: #d97706;
+      --p3-soft: #fffbeb;
+      --p4: #7c3aed;
+      --p4-soft: #f5f3ff;
+
+      --radius-sm: 8px;
+      --radius: 12px;
+      --radius-lg: 16px;
+      --shadow: 0 1px 3px rgba(15, 23, 42, 0.07), 0 1px 2px rgba(15, 23, 42, 0.04);
+      --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.08);
+
+      --space-1: 4px;
+      --space-2: 8px;
+      --space-3: 12px;
+      --space-4: 16px;
+      --space-6: 24px;
+      --space-8: 32px;
+
+      --font: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans Thai", "Sarabun", Roboto, Helvetica, Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      font-family: var(--font);
+      color: var(--ink);
+      background: var(--bg);
+      line-height: 1.5;
+      touch-action: manipulation;
+      user-select: none;
+    }
+
+    button, input {
+      font-family: inherit;
+      touch-action: manipulation;
+    }
+
+    /* Header */
+    .app-header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: var(--space-3) var(--space-4);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .header-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-3);
+      flex-wrap: wrap;
+    }
+
+    .brand-group {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .app-title {
+      margin: 0;
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--ink);
+      letter-spacing: -0.01em;
+    }
+
+    .app-subtitle {
+      margin: 0;
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    /* Views */
+    .main-wrap {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: var(--space-4);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* Setup Panel */
+    .setup-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow);
+      padding: var(--space-6);
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    .setup-grid {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-6);
+    }
+
+    .setting-block {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-2);
+    }
+
+    .setting-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: var(--space-2);
+      flex-wrap: wrap;
+    }
+
+    .setting-label {
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .setting-hint {
+      font-size: 0.82rem;
+      color: var(--subtle);
+    }
+
+    .option-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-2);
+    }
+
+    .chip-btn {
+      min-height: 46px;
+      padding: 10px 16px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 0.94rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: background 0.12s ease, border-color 0.12s ease, color 0.12s ease, transform 0.06s ease;
+    }
+
+    .chip-btn:hover {
+      background: var(--surface-subtle);
+      border-color: var(--border-strong);
+    }
+
+    .chip-btn:active {
+      transform: scale(0.98);
+    }
+
+    .chip-btn:focus-visible {
+      outline: 2px solid var(--brand);
+      outline-offset: 2px;
+    }
+
+    .chip-btn[aria-pressed="true"] {
+      background: var(--brand-soft);
+      border-color: var(--brand);
+      color: var(--brand);
+    }
+
+    .chip-sub {
+      font-size: 0.76rem;
+      font-weight: 500;
+      color: var(--subtle);
+    }
+
+    .chip-btn[aria-pressed="true"] .chip-sub {
+      color: var(--brand);
+    }
+
+    .custom-time-box {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 46px;
+      padding: 4px 10px;
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: var(--surface-subtle);
+    }
+
+    .custom-time-box:focus-within {
+      border-color: var(--brand);
+      background: var(--surface);
+    }
+
+    .custom-time-input {
+      width: 72px;
+      border: none;
+      background: transparent;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--ink);
+      text-align: center;
+      padding: 6px 4px;
+      outline: none;
+    }
+
+    .level-desc-box {
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+
+    .kbd-guide {
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: var(--space-3) var(--space-4);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-2);
+    }
+
+    .kbd-guide-title {
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .kbd-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: var(--space-2);
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .kbd-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .player-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      display: inline-block;
+      flex-shrink: 0;
+    }
+
+    kbd {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 4px;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      box-shadow: 0 1px 0 var(--border-strong);
+      color: var(--ink);
+    }
+
+    .setup-actions {
+      display: flex;
+      justify-content: flex-end;
+      padding-top: var(--space-2);
+      border-top: 1px solid var(--border);
+    }
+
+    .btn {
+      min-height: 50px;
+      padding: 12px 24px;
+      border-radius: var(--radius);
+      border: 1.5px solid transparent;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: background 0.12s ease, transform 0.06s ease, border-color 0.12s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn:focus-visible {
+      outline: 2px solid var(--brand);
+      outline-offset: 2px;
+    }
+
+    .btn-primary {
+      background: var(--brand);
+      color: var(--brand-ink);
+      width: 100%;
+    }
+
+    @media (min-width: 640px) {
+      .btn-primary.setup-start-btn {
+        width: auto;
+        min-width: 240px;
+      }
+    }
+
+    .btn-primary:hover {
+      background: var(--brand-hover);
+    }
+
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--ink);
+      border-color: var(--border-strong);
+    }
+
+    .btn-secondary:hover {
+      background: var(--surface-subtle);
+    }
+
+    .btn-compact {
+      min-height: 38px;
+      padding: 6px 14px;
+      font-size: 0.86rem;
+      border-radius: var(--radius-sm);
+    }
+
+    /* Arena Top Bar */
+    .arena-topbar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: var(--space-3) var(--space-4);
+      margin-bottom: var(--space-4);
+      box-shadow: var(--shadow);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-3);
+      flex-wrap: wrap;
+    }
+
+    .arena-meta {
+      display: flex;
+      align-items: center;
+      gap: var(--space-2);
+      flex-wrap: wrap;
+    }
+
+    .meta-pill {
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      color: var(--muted);
+    }
+
+    .timer-wrap {
+      display: flex;
+      align-items: center;
+      gap: var(--space-3);
+    }
+
+    .timer-display {
+      font-family: var(--font-mono);
+      font-size: 1.55rem;
+      font-weight: 800;
+      color: var(--ink);
+      min-width: 92px;
+      text-align: center;
+      padding: 4px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--surface-subtle);
+      border: 1.5px solid var(--border);
+    }
+
+    .timer-display.urgent {
+      color: var(--err);
+      background: var(--err-bg);
+      border-color: var(--err-border);
+    }
+
+    .timer-bar-track {
+      width: 100%;
+      height: 6px;
+      background: var(--border);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 8px;
+    }
+
+    .timer-bar-fill {
+      height: 100%;
+      background: var(--brand);
+      width: 100%;
+      transition: width 0.2s linear, background-color 0.2s ease;
+    }
+
+    .timer-bar-fill.urgent {
+      background: var(--err);
+    }
+
+    /* Arena Players Grid */
+    .players-grid {
+      display: grid;
+      gap: var(--space-4);
+    }
+
+    .players-grid.count-1 {
+      grid-template-columns: minmax(0, 640px);
+      justify-content: center;
+    }
+
+    .players-grid.count-2 {
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    }
+
+    .players-grid.count-3 {
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    }
+
+    .players-grid.count-4 {
+      grid-template-columns: repeat(auto-fit, minmax(265px, 1fr));
+    }
+
+    .player-lane {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow);
+      padding: var(--space-4);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-3);
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+      position: relative;
+    }
+
+    .player-lane[data-player="0"] { --p-color: var(--p1); --p-soft: var(--p1-soft); }
+    .player-lane[data-player="1"] { --p-color: var(--p2); --p-soft: var(--p2-soft); }
+    .player-lane[data-player="2"] { --p-color: var(--p3); --p-soft: var(--p3-soft); }
+    .player-lane[data-player="3"] { --p-color: var(--p4); --p-soft: var(--p4-soft); }
+
+    .player-lane.kbd-focused {
+      border-color: var(--p-color);
+    }
+
+    .player-lane.flash-ok {
+      border-color: var(--ok);
+      background: #f7fee7;
+    }
+
+    .player-lane.flash-err {
+      border-color: var(--err);
+      background: #fef2f2;
+    }
+
+    .lane-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-2);
+      padding-bottom: var(--space-2);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .player-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--ink);
+    }
+
+    .player-color-tag {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--p-color);
+    }
+
+    .score-box {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 6px;
+      background: var(--p-soft);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-weight: 700;
+      color: var(--p-color);
+      font-size: 0.92rem;
+    }
+
+    .score-num {
+      font-family: var(--font-mono);
+      font-size: 1.15rem;
+      font-weight: 800;
+    }
+
+    .question-box {
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      min-height: 92px;
+      padding: var(--space-3);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 4px;
+    }
+
+    .q-expr {
+      font-size: clamp(1.35rem, 2.5vw, 1.9rem);
+      font-weight: 800;
+      color: var(--ink);
+      letter-spacing: 0.01em;
+      word-break: break-word;
+    }
+
+    .q-feedback {
+      min-height: 20px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--subtle);
+    }
+
+    .q-feedback.ok { color: var(--ok); }
+    .q-feedback.err { color: var(--err); }
+
+    /* 4 Choices Grid */
+    .choices-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: var(--space-2);
+    }
+
+    .choice-btn {
+      min-height: 60px;
+      padding: 10px 12px;
+      border-radius: var(--radius);
+      border: 1.5px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 1.2rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      transition: background 0.1s ease, border-color 0.1s ease, transform 0.05s ease;
+    }
+
+    .choice-btn:hover {
+      border-color: var(--p-color);
+      background: var(--p-soft);
+    }
+
+    .choice-btn:active {
+      transform: scale(0.97);
+    }
+
+    .choice-val {
+      flex: 1;
+      text-align: center;
+      font-family: var(--font-mono);
+    }
+
+    .choice-key {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--subtle);
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 2px 6px;
+      flex-shrink: 0;
+    }
+
+    /* Fill-in Answer Mode */
+    .fill-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-2);
+    }
+
+    .answer-screen {
+      min-height: 50px;
+      padding: 8px 14px;
+      border-radius: var(--radius-sm);
+      border: 2px solid var(--border-strong);
+      background: var(--surface);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      cursor: pointer;
+    }
+
+    .player-lane.kbd-focused .answer-screen {
+      border-color: var(--p-color);
+    }
+
+    .answer-text {
+      font-family: var(--font-mono);
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--ink);
+      min-height: 1.5em;
+      display: flex;
+      align-items: center;
+    }
+
+    .answer-placeholder {
+      font-family: var(--font);
+      font-size: 0.86rem;
+      font-weight: 500;
+      color: var(--subtle);
+    }
+
+    .kbd-tag {
+      font-size: 0.72rem;
+      color: var(--subtle);
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      padding: 2px 6px;
+      border-radius: 4px;
+      white-space: nowrap;
+    }
+
+    .numpad-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+    }
+
+    .pad-btn {
+      min-height: 48px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      font-family: var(--font-mono);
+      font-size: 1.12rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.08s ease, transform 0.05s ease;
+    }
+
+    .pad-btn:hover {
+      background: var(--surface-subtle);
+      border-color: var(--border-strong);
+    }
+
+    .pad-btn:active {
+      transform: scale(0.96);
+      background: var(--p-soft);
+    }
+
+    .pad-btn.pad-action {
+      font-family: var(--font);
+      font-size: 0.9rem;
+      background: var(--surface-subtle);
+    }
+
+    .pad-btn.pad-submit {
+      grid-column: span 3;
+      min-height: 48px;
+      font-family: var(--font);
+      font-size: 0.98rem;
+      background: var(--p-color);
+      border-color: var(--p-color);
+      color: #ffffff;
+    }
+
+    .pad-btn.pad-submit:hover {
+      filter: brightness(0.94);
+    }
+
+    /* Results View */
+    .results-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow);
+      padding: var(--space-6);
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-6);
+    }
+
+    .results-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-3);
+      flex-wrap: wrap;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: var(--space-4);
+    }
+
+    .results-title {
+      margin: 0;
+      font-size: 1.4rem;
+      font-weight: 800;
+    }
+
+    .results-summary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: var(--space-4);
+    }
+
+    .result-player-card {
+      border: 2px solid var(--border);
+      border-radius: var(--radius);
+      padding: var(--space-4);
+      background: var(--surface-subtle);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-2);
+    }
+
+    .result-player-card.winner {
+      border-color: var(--brand);
+      background: var(--brand-soft);
+    }
+
+    .winner-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--brand);
+      text-transform: uppercase;
+    }
+
+    .result-big-score {
+      font-family: var(--font-mono);
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--ink);
+      line-height: 1.1;
+    }
+
+    .result-detail {
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+
+    .history-section {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-3);
+    }
+
+    .history-title {
+      margin: 0;
+      font-size: 1rem;
+      font-weight: 700;
+    }
+
+    .table-scroll {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+    }
+
+    .history-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+    }
+
+    .history-table th,
+    .history-table td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+    }
+
+    .history-table th {
+      background: var(--surface-subtle);
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .history-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .history-table .num-col {
+      text-align: right;
+      font-family: var(--font-mono);
+    }
+
+    .status-ok {
+      color: var(--ok);
+      font-weight: 700;
+    }
+
+    .status-err {
+      color: var(--err);
+      font-weight: 700;
+    }
+
+    .empty-history {
+      padding: var(--space-4);
+      text-align: center;
+      color: var(--subtle);
+      font-size: 0.9rem;
+      background: var(--surface-subtle);
+      border-radius: var(--radius-sm);
+      border: 1px dashed var(--border-strong);
+    }
+
+    .results-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-3);
+      justify-content: flex-end;
+    }
+
+    @media (max-width: 639px) {
+      .main-wrap {
+        padding: var(--space-3);
+      }
+      .setup-card, .results-card {
+        padding: var(--space-4);
+      }
+      .results-actions .btn {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand-group">
+        <h1 class="app-title">แบบฝึกหัดคิดเลขเร็ว Interactive</h1>
+        <p class="app-subtitle">เตรียมสอบเข้า ม.1 โครงการพิเศษคณิต-วิทย์ (สตรีวิทยา) ถึง ม.4 เตรียมอุดมศึกษา • ทำซ้ำชุดใหม่ได้ไม่จำกัด</p>
+      </div>
+      <div id="headerControls" class="hidden">
+        <button type="button" id="btnBackToSetupTop" class="btn btn-secondary btn-compact">ตั้งค่าใหม่</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-wrap">
+    <!-- VIEW 1: SETUP -->
+    <section id="setupView" class="setup-card" aria-label="ตั้งค่าแบบฝึกหัด">
+      <div class="setup-grid">
+        <!-- 1. เวลา -->
+        <div class="setting-block">
+          <div class="setting-header">
+            <span class="setting-label">1. เวลาในการทำ (วินาที)</span>
+            <span class="setting-hint">ค่าเริ่มต้น 90 วินาที หรือระบุเวลาเองได้</span>
+          </div>
+          <div class="option-row" id="timeOptions">
+            <button type="button" class="chip-btn" data-time="30" aria-pressed="false">30 วินาที</button>
+            <button type="button" class="chip-btn" data-time="60" aria-pressed="false">60 วินาที</button>
+            <button type="button" class="chip-btn" data-time="90" aria-pressed="true">90 วินาที</button>
+            <button type="button" class="chip-btn" data-time="120" aria-pressed="false">120 วินาที</button>
+            <button type="button" class="chip-btn" data-time="180" aria-pressed="false">180 วินาที</button>
+            <label class="custom-time-box" title="กำหนดเวลาเอง (10–900 วินาที)">
+              <span class="chip-sub">กำหนดเอง:</span>
+              <input type="number" id="customTimeInput" class="custom-time-input" min="10" max="900" step="5" value="90" aria-label="เวลาเป็นวินาที">
+              <span class="chip-sub">วิ</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- 2. ประเภทโจทย์ -->
+        <div class="setting-block">
+          <div class="setting-header">
+            <span class="setting-label">2. ประเภทโจทย์</span>
+            <span class="setting-hint">ค่าเริ่มต้น โจทย์ระคน (ผสม)</span>
+          </div>
+          <div class="option-row" id="opOptions">
+            <button type="button" class="chip-btn" data-op="add" aria-pressed="false">บวก (+)</button>
+            <button type="button" class="chip-btn" data-op="sub" aria-pressed="false">ลบ (−)</button>
+            <button type="button" class="chip-btn" data-op="mul" aria-pressed="false">คูณ (×)</button>
+            <button type="button" class="chip-btn" data-op="div" aria-pressed="false">หาร (÷)</button>
+            <button type="button" class="chip-btn" data-op="mixed" aria-pressed="true">ผสม / โจทย์ระคน (+ − × ÷)</button>
+          </div>
+        </div>
+
+        <!-- 3. ระดับความยาก -->
+        <div class="setting-block">
+          <div class="setting-header">
+            <span class="setting-label">3. ระดับความยาก</span>
+            <span class="setting-hint">ค่าเริ่มต้น G6+ (แนวสอบเข้า ม.1 โครงการพิเศษ)</span>
+          </div>
+          <div class="option-row" id="levelOptions">
+            <button type="button" class="chip-btn" data-level="G1-G3" aria-pressed="false">G1-G3</button>
+            <button type="button" class="chip-btn" data-level="G4-G6" aria-pressed="false">G4-G6</button>
+            <button type="button" class="chip-btn" data-level="G6+" aria-pressed="true">G6+</button>
+            <button type="button" class="chip-btn" data-level="G7-G9" aria-pressed="false">G7-G9</button>
+            <button type="button" class="chip-btn" data-level="G9+" aria-pressed="false">G9+</button>
+            <button type="button" class="chip-btn" data-level="G10-G12" aria-pressed="false">G10-G12</button>
+            <button type="button" class="chip-btn" data-level="G12+" aria-pressed="false">G12+</button>
+          </div>
+          <div id="levelDesc" class="level-desc-box"></div>
+        </div>
+
+        <!-- 4. โหมดการตอบ -->
+        <div class="setting-block">
+          <div class="setting-header">
+            <span class="setting-label">4. โหมดการตอบ</span>
+            <span class="setting-hint">ค่าเริ่มต้น 4 ตัวเลือก</span>
+          </div>
+          <div class="option-row" id="modeOptions">
+            <button type="button" class="chip-btn" data-mode="choice" aria-pressed="true">4 ตัวเลือก</button>
+            <button type="button" class="chip-btn" data-mode="fill" aria-pressed="false">เติมคำตอบ</button>
+          </div>
+        </div>
+
+        <!-- 5. จำนวนผู้แข่งขัน -->
+        <div class="setting-block">
+          <div class="setting-header">
+            <span class="setting-label">5. จำนวนผู้แข่งขัน</span>
+            <span class="setting-hint">ทุกคนได้โจทย์ชุดเดียวกันตามลำดับ แข่งพร้อมกันได้ทั้ง Touch Screen และ Shared Keyboard</span>
+          </div>
+          <div class="option-row" id="playerOptions">
+            <button type="button" class="chip-btn" data-players="1" aria-pressed="true">1 คน</button>
+            <button type="button" class="chip-btn" data-players="2" aria-pressed="false">2 คน</button>
+            <button type="button" class="chip-btn" data-players="3" aria-pressed="false">3 คน</button>
+            <button type="button" class="chip-btn" data-players="4" aria-pressed="false">4 คน</button>
+          </div>
+        </div>
+
+        <!-- คำแนะนำการควบคุม Touch + Shared Keyboard -->
+        <div class="kbd-guide" id="kbdGuideBox">
+          <div class="kbd-guide-title">การควบคุม (รองรับสัมผัสหน้าจอพร้อมกันหลายคน + คีย์บอร์ดร่วมกัน)</div>
+          <div class="kbd-grid" id="kbdGuideContent"></div>
+        </div>
+
+        <div class="setup-actions">
+          <button type="button" id="btnStartGame" class="btn btn-primary setup-start-btn">เริ่มทำแบบฝึกหัด</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 2: ACTIVE ARENA -->
+    <section id="arenaView" class="hidden" aria-label="สนามฝึกคิดเลขเร็ว">
+      <div class="arena-topbar">
+        <div style="flex: 1; min-width: 220px;">
+          <div class="arena-meta" id="arenaMetaPills"></div>
+          <div class="timer-bar-track">
+            <div id="timerBarFill" class="timer-bar-fill"></div>
+          </div>
+        </div>
+        <div class="timer-wrap">
+          <div id="timerDisplay" class="timer-display" aria-live="off">01:30</div>
+          <button type="button" id="btnRestartNow" class="btn btn-secondary btn-compact">สุ่มรอบใหม่</button>
+          <button type="button" id="btnEndEarly" class="btn btn-secondary btn-compact">จบเกม</button>
+        </div>
+      </div>
+
+      <div id="playersGrid" class="players-grid count-1"></div>
+    </section>
+
+    <!-- VIEW 3: RESULTS -->
+    <section id="resultsView" class="results-card hidden" aria-label="สรุปผลคะแนน">
+      <div class="results-header">
+        <div>
+          <h2 class="results-title" id="resultsHeadline">หมดเวลา! สรุปผลการฝึก</h2>
+          <div class="setting-hint" id="resultsSubmeta"></div>
+        </div>
+        <div class="results-actions">
+          <button type="button" id="btnChangeSettings" class="btn btn-secondary">ปรับตั้งค่า</button>
+          <button type="button" id="btnPlayAgain" class="btn btn-primary">ทำซ้ำรอบใหม่ทันที (โจทย์ชุดใหม่)</button>
+        </div>
+      </div>
+
+      <div id="resultsSummaryGrid" class="results-summary-grid"></div>
+
+      <div class="history-section">
+        <h3 class="history-title">เฉลยข้อที่ทำไปในรอบนี้</h3>
+        <div id="historyContainer"></div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // --- Configuration & State ---
+      const LEVEL_INFO = {
+        'G1-G3': 'ป.1–ป.3: พื้นฐานเลขหลักหน่วยถึงสองหลัก ฝึกความแม่นยำในการคิดในใจเบื้องต้น',
+        'G4-G6': 'ป.4–ป.6: เลขสองถึงสามหลัก คูณหารลงตัว และลำดับเครื่องหมายพื้นฐาน',
+        'G6+': 'สอบเข้า ม.1 โครงการพิเศษคณิต-วิทย์ (เช่น สตรีวิทยา): โจทย์ระคนหลายขั้นตอน วงเล็บ เลขยกกำลังพื้นฐาน และชุดตัวเลขคิดเร็ว',
+        'G7-G9': 'ม.1–ม.3: จำนวนเต็มบวกและลบ เลขยกกำลัง รากที่สองลงตัว และลำดับการดำเนินการระคน',
+        'G9+': 'สอบเข้า ม.4 เตรียมอุดมศึกษา: พีชคณิตคิดเร็ว ผลต่างกำลังสอง ราก/เลขชี้กำลัง และจำนวนเต็มระคนความเร็วสูง',
+        'G10-G12': 'ม.4–ม.6: เลขชี้กำลัง แฟกทอเรียล ลอการิทึมฐานมาตรฐาน และลำดับอนุกรมคิดเร็ว',
+        'G12+': 'ระดับแข่งขัน/อุดมศึกษาเบื้องต้น: เอกลักษณ์กำลังสอง-กำลังสาม ผลบวกอนุกรม เลขยกกำลังซ้อน และโจทย์ระคนขั้นสูง'
+      };
+
+      const OP_LABELS = {
+        add: 'บวก (+)',
+        sub: 'ลบ (−)',
+        mul: 'คูณ (×)',
+        div: 'หาร (÷)',
+        mixed: 'โจทย์ระคน (+ − × ÷)'
+      };
+
+      const PLAYER_COLORS = ['#2563eb', '#0d9488', '#d97706', '#7c3aed'];
+
+      // Shared keyboard bindings for 4-choice mode
+      const CHOICE_KEYS_MULTI = [
+        { codes: ['KeyQ', 'KeyW', 'KeyE', 'KeyR'], labels: ['Q', 'W', 'E', 'R'] },
+        { codes: ['KeyU', 'KeyI', 'KeyO', 'KeyP'], labels: ['U', 'I', 'O', 'P'] },
+        { codes: ['KeyZ', 'KeyX', 'KeyC', 'KeyV'], labels: ['Z', 'X', 'C', 'V'] },
+        { codes: ['KeyJ', 'KeyK', 'KeyL', 'Semicolon'], labels: ['J', 'K', 'L', ';'] }
+      ];
+
+      const CHOICE_KEYS_SINGLE = {
+        codes: ['Digit1', 'Digit2', 'Digit3', 'Digit4'],
+        altCodes: ['KeyA', 'KeyS', 'KeyD', 'KeyF'],
+        labels: ['1 / A', '2 / S', '3 / D', '4 / F']
+      };
+
+      const state = {
+        view: 'setup', // 'setup' | 'arena' | 'results'
+        settings: {
+          durationSec: 90,
+          op: 'mixed',
+          level: 'G6+',
+          mode: 'choice', // 'choice' | 'fill'
+          players: 1
+        },
+        matchSeed: 1,
+        questionPool: [],
+        timeLeftMs: 90000,
+        timerInterval: null,
+        lastTick: 0,
+        focusedFillPlayer: 0, // active target for main keyboard in 3-4p fill mode
+        playersData: []
+      };
+
+      // --- Deterministic PRNG so all players receive identical question sequences ---
+      function mulberry32(seed) {
+        let a = seed >>> 0;
+        return function () {
+          a |= 0;
+          a = (a + 0x6D2B79F5) | 0;
+          let t = Math.imul(a ^ (a >>> 15), 1 | a);
+          t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+          return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+        };
+      }
+
+      function randInt(rng, min, max) {
+        return Math.floor(rng() * (max - min + 1)) + min;
+      }
+
+      function pick(rng, arr) {
+        return arr[Math.floor(rng() * arr.length)];
+      }
+
+      function fmtNum(n) {
+        return n < 0 ? '−' + Math.abs(n) : String(n);
+      }
+
+      function fmtParen(n) {
+        return n < 0 ? '(−' + Math.abs(n) + ')' : String(n);
+      }
+
+      // --- Problem Generator across all 7 levels & 5 operation modes ---
+      function generateSingleOperationProblem(rng, op, level) {
+        let a, b, c, ans, expr;
+
+        if (level === 'G1-G3') {
+          if (op === 'add') {
+            a = randInt(rng, 4, 65);
+            b = randInt(rng, 3, 45);
+            ans = a + b;
+            expr = `${a} + ${b}`;
+          } else if (op === 'sub') {
+            a = randInt(rng, 15, 95);
+            b = randInt(rng, 4, a - 2);
+            ans = a - b;
+            expr = `${a} − ${b}`;
+          } else if (op === 'mul') {
+            a = randInt(rng, 2, 12);
+            b = randInt(rng, 2, 9);
+            ans = a * b;
+            expr = `${a} × ${b}`;
+          } else {
+            b = randInt(rng, 2, 9);
+            ans = randInt(rng, 2, 12);
+            a = b * ans;
+            expr = `${a} ÷ ${b}`;
+          }
+          return { expr, ans };
+        }
+
+        if (level === 'G4-G6') {
+          if (op === 'add') {
+            a = randInt(rng, 35, 480);
+            b = randInt(rng, 28, 390);
+            ans = a + b;
+            expr = `${a} + ${b}`;
+          } else if (op === 'sub') {
+            a = randInt(rng, 110, 750);
+            b = randInt(rng, 29, a - 15);
+            ans = a - b;
+            expr = `${a} − ${b}`;
+          } else if (op === 'mul') {
+            a = randInt(rng, 11, 35);
+            b = randInt(rng, 4, 15);
+            ans = a * b;
+            expr = `${a} × ${b}`;
+          } else {
+            b = randInt(rng, 4, 16);
+            ans = randInt(rng, 7, 32);
+            a = b * ans;
+            expr = `${a} ÷ ${b}`;
+          }
+          return { expr, ans };
+        }
+
+        if (level === 'G6+') {
+          // Satriwitthaya Special Math-Sci entrance speed mental math tricks
+          if (op === 'add') {
+            const pattern = randInt(rng, 0, 2);
+            if (pattern === 0) {
+              // Complement / near-hundred three-term sum
+              const base = randInt(rng, 1, 4) * 100;
+              const offset = randInt(rng, 2, 14);
+              a = base - offset;
+              b = randInt(rng, 45, 260);
+              c = offset + randInt(rng, 10, 60);
+              ans = a + b + c;
+              expr = `${a} + ${b} + ${c}`;
+            } else {
+              a = randInt(rng, 125, 895);
+              b = randInt(rng, 115, 685);
+              ans = a + b;
+              expr = `${a} + ${b}`;
+            }
+          } else if (op === 'sub') {
+            const pattern = randInt(rng, 0, 1);
+            if (pattern === 0) {
+              a = randInt(rng, 400, 1200);
+              b = randInt(rng, 85, 295);
+              c = randInt(rng, 25, 95);
+              ans = a - b - c;
+              expr = `${a} − ${b} − ${c}`;
+            } else {
+              a = randInt(rng, 320, 990);
+              b = randInt(rng, 108, a - 35);
+              ans = a - b;
+              expr = `${a} − ${b}`;
+            }
+          } else if (op === 'mul') {
+            const pattern = randInt(rng, 0, 2);
+            if (pattern === 0) {
+              // Fast mental tricks: ×25, ×15, ×11, ×99
+              b = pick(rng, [11, 15, 25, 50, 99]);
+              a = randInt(rng, 12, 48);
+              ans = a * b;
+              expr = `${a} × ${b}`;
+            } else if (pattern === 1) {
+              a = randInt(rng, 12, 25);
+              ans = a * a;
+              expr = `${a}²`;
+            } else {
+              a = randInt(rng, 14, 42);
+              b = randInt(rng, 6, 19);
+              ans = a * b;
+              expr = `${a} × ${b}`;
+            }
+          } else {
+            b = randInt(rng, 6, 24);
+            ans = randInt(rng, 12, 56);
+            a = b * ans;
+            expr = `${a} ÷ ${b}`;
+          }
+          return { expr, ans };
+        }
+
+        if (level === 'G7-G9') {
+          // Signed integers
+          if (op === 'add') {
+            a = randInt(rng, -95, 95);
+            b = randInt(rng, -95, 95);
+            if (a > 0 && b > 0) b = -b;
+            ans = a + b;
+            expr = `${fmtNum(a)} + ${fmtParen(b)}`;
+          } else if (op === 'sub') {
+            a = randInt(rng, -85, 85);
+            b = randInt(rng, -85, 85);
+            if (b === 0) b = -14;
+            ans = a - b;
+            expr = `${fmtNum(a)} − ${fmtParen(b)}`;
+          } else if (op === 'mul') {
+            a = randInt(rng, -24, 24) || 7;
+            b = randInt(rng, -18, 18) || -6;
+            if (a > 0 && b > 0) b = -b;
+            ans = a * b;
+            expr = `${fmtNum(a)} × ${fmtParen(b)}`;
+          } else {
+            b = randInt(rng, -18, 18) || -6;
+            ans = randInt(rng, -25, 25) || 8;
+            if (b > 0 && ans > 0) b = -b;
+            a = b * ans;
+            expr = `${fmtNum(a)} ÷ ${fmtParen(b)}`;
+          }
+          return { expr, ans };
+        }
+
+        if (level === 'G9+') {
+          // Triam Udom speed calculations
+          if (op === 'add') {
+            a = randInt(rng, 11, 29);
+            b = randInt(rng, 8, 24);
+            ans = a * a + b * b;
+            expr = `${a}² + ${b}²`;
+          } else if (op === 'sub') {
+            // Difference of squares mental shortcut: a² - b² = (a-b)(a+b)
+            b = randInt(rng, 12, 48);
+            const diff = randInt(rng, 2, 12);
+            a = b + diff;
+            ans = a * a - b * b;
+            expr = `${a}² − ${b}²`;
+          } else if (op === 'mul') {
+            // (k - d)(k + d)
+            const k = pick(rng, [20, 30, 40, 50, 60, 70, 80]);
+            const d = randInt(rng, 1, 6);
+            a = k - d;
+            b = k + d;
+            ans = a * b;
+            expr = `${a} × ${b}`;
+          } else {
+            const r = randInt(rng, 6, 18);
+            const m = randInt(rng, 3, 14);
+            a = r * r * m;
+            ans = r * m;
+            expr = `${a} ÷ √${r * r}`;
+          }
+          return { expr, ans };
+        }
+
+        if (level === 'G10-G12') {
+          if (op === 'add') {
+            const p1 = randInt(rng, 3, 8);
+            const p2 = randInt(rng, 2, 4);
+            ans = (1 << p1) + Math.pow(3, p2);
+            expr = `2^${p1} + 3^${p2}`;
+          } else if (op === 'sub') {
+            const n = randInt(rng, 4, 6);
+            const fact = n === 4 ? 24 : n === 5 ? 120 : 720;
+            b = randInt(rng, 15, 95);
+            ans = fact - b;
+            expr = `${n}! − ${b}`;
+          } else if (op === 'mul') {
+            const base = pick(rng, [2, 3, 5]);
+            const e1 = randInt(rng, 1, 3);
+            const e2 = randInt(rng, 1, 2);
+            const powVal = Math.pow(base, e1 + e2);
+            const k = randInt(rng, 2, 7);
+            ans = powVal * k;
+            expr = `${base}^${e1} × ${base}^${e2} × ${k}`;
+          } else {
+            const n = pick(rng, [5, 6, 7]);
+            const k = randInt(rng, 2, n - 2);
+            // n! / k!
+            let prod = 1;
+            for (let i = k + 1; i <= n; i++) prod *= i;
+            ans = prod;
+            expr = `${n}! ÷ ${k}!`;
+          }
+          return { expr, ans };
+        }
+
+        // G12+
+        if (op === 'add') {
+          // Sum 1 + 2 + ... + n
+          const n = pick(rng, [15, 20, 24, 25, 30, 35, 40, 50]);
+          ans = (n * (n + 1)) / 2;
+          expr = `1 + 2 + … + ${n}`;
+        } else if (op === 'sub') {
+          a = randInt(rng, 5, 11);
+          b = randInt(rng, 2, a - 1);
+          ans = a * a * a - b * b * b;
+          expr = `${a}³ − ${b}³`;
+        } else if (op === 'mul') {
+          const k = pick(rng, [50, 100, 200]);
+          const d = randInt(rng, 1, 7);
+          ans = (k - d) * (k + d);
+          expr = `${k - d} × ${k + d}`;
+        } else {
+          // (a³ - b³) ÷ (a - b) = a² + ab + b²
+          a = randInt(rng, 5, 12);
+          b = randInt(rng, 1, a - 1);
+          const num = a * a * a - b * b * b;
+          const den = a - b;
+          ans = num / den;
+          expr = `(${a}³ − ${b}³) ÷ (${a} − ${b})`;
+        }
+        return { expr, ans };
+      }
+
+      function generateMixedProblem(rng, level) {
+        let a, b, c, d, ans, expr;
+        const t = randInt(rng, 0, 3);
+
+        if (level === 'G1-G3') {
+          if (t === 0) {
+            a = randInt(rng, 10, 45);
+            b = randInt(rng, 8, 35);
+            c = randInt(rng, 5, a + b - 3);
+            ans = a + b - c;
+            expr = `${a} + ${b} − ${c}`;
+          } else if (t === 1) {
+            a = randInt(rng, 2, 9);
+            b = randInt(rng, 2, 8);
+            c = randInt(rng, 4, 25);
+            ans = a * b + c;
+            expr = `(${a} × ${b}) + ${c}`;
+          } else if (t === 2) {
+            b = randInt(rng, 2, 7);
+            const q = randInt(rng, 3, 9);
+            a = b * q;
+            c = randInt(rng, 5, 30);
+            ans = q + c;
+            expr = `(${a} ÷ ${b}) + ${c}`;
+          } else {
+            a = randInt(rng, 35, 80);
+            b = randInt(rng, 2, 6);
+            c = randInt(rng, 2, 5);
+            ans = a - b * c;
+            expr = `${a} − (${b} × ${c})`;
+          }
+          return { expr, ans };
+        }
+
+        if (level === 'G4-G6') {
+          if (t === 0) {
+            a = randInt(rng, 12, 35);
+            b = randInt(rng, 4, 12);
+            c = randInt(rng, 15, 85);
+            ans = a * b - c;
+            expr = `${a} × ${b} − ${c}`;
+          } else if (t === 1) {
+            b = randInt(rng, 4, 12);
+            const q = randInt(rng, 6, 22);
+            a = b * q;
+            c = randInt(rng, 3, 9);
+            d = randInt(rng, 4, 11);
+            ans = q + c * d;
+            expr = `${a} ÷ ${b} + ${c} × ${d}`;
+          } else if (t === 2) {
+            a = randInt(rng, 15, 48);
+            b = randInt(rng, 12, 36);
+            c = randInt(rng, 3, 8);
+            ans = (a + b) * c;
+            expr = `(${a} + ${b}) × ${c}`;
+          } else {
+            c = randInt(rng, 4, 12);
+            const q = randInt(rng, 8, 25);
+            const sum = c * q;
+            a = randInt(rng, 12, sum - 8);
+            b = sum - a;
+            d = randInt(rng, 10, 60);
+            ans = q + d;
+            expr = `(${a} + ${b}) ÷ ${c} + ${d}`;
+          }
+          return { expr, ans };
+        }
+
+        if (level === 'G6+') {
+          // Satriwitthaya Gifted M.1 style mixed speed calculation
+          if (t === 0) {
+            // Distributive shortcut: a*b + a*c
+            a = randInt(rng, 12, 36);
+            const targetSum = pick(rng, [20, 30, 40, 50, 100]);
+            b = randInt(rng, 6, targetSum - 6);
+            c = targetSum - b;
+            d = randInt(rng, 15, 95);
+            ans = a * targetSum - d;
+            expr = `${a} × ${b} + ${a} × ${c} − ${d}`;
+          } else if (t === 1) {
+            a = randInt(rng, 9, 19);
+            b = randInt(rng, 6, 15);
+            c = randInt(rng, 3, 9);
+            ans = a * a - b * c;
+            expr = `${a}² − ${b} × ${c}`;
+          } else if (t === 2) {
+            c = randInt(rng, 6, 16);
+            const q = randInt(rng, 9, 28);
+            const prod = c * q;
+            a = randInt(rng, 80, 260);
+            b = randInt(rng, 4, 9);
+            ans = a - q + b * b;
+            expr = `${a} − (${prod} ÷ ${c}) + ${b}²`;
+          } else {
+            a = randInt(rng, 14, 34);
+            b = randInt(rng, 6, 18);
+            c = randInt(rng, 4, 12);
+            d = randInt(rng, 25, 120);
+            ans = (a - b) * c + d;
+            expr = `(${a} − ${b}) × ${c} + ${d}`;
+          }
+          return { expr, ans };
+        }
+
+        if (level === 'G7-G9') {
+          if (t === 0) {
+            a = randInt(rng, -16, -4);
+            b = randInt(rng, 4, 14);
+            c = randInt(rng, -45, 45);
+            ans = a * b - c;
+            expr = `${fmtParen(a)} × ${b} − ${fmtParen(c)}`;
+          } else if (t === 1) {
+            a = randInt(rng, -12, -3);
+            b = randInt(rng, 5, 16);
+            c = randInt(rng, 3, 9);
+            ans = a * a - b * c;
+            expr = `${fmtParen(a)}² − (${b} × ${c})`;
+          } else if (t === 2) {
+            b = randInt(rng, -12, -3);
+            const q = randInt(rng, -15, 15) || 7;
+            a = b * q;
+            c = randInt(rng, -35, 35);
+            ans = q + c;
+            expr = `${fmtNum(a)} ÷ ${fmtParen(b)} + ${fmtParen(c)}`;
+          } else {
+            const sq = pick(rng, [36, 49, 64, 81, 100, 121, 144, 169, 196]);
+            const r = Math.round(Math.sqrt(sq));
+            a = randInt(rng, -9, 9) || -5;
+            b = randInt(rng, -30, 30);
+            ans = a * r + b;
+            expr = `${fmtNum(a)} × √${sq} + ${fmtParen(b)}`;
+          }
+          return { expr, ans };
+        }
+
+        if (level === 'G9+') {
+          // Triam Udom M.4 speed algebra/arithmetic
+          if (t === 0) {
+            b = randInt(rng, 14, 42);
+            const diff = randInt(rng, 2, 8);
+            a = b + diff;
+            c = diff;
+            // (a² - b²) ÷ (a - b) + d = a + b + d
+            d = randInt(rng, -25, 45);
+            ans = a + b + d;
+            expr = `(${a}² − ${b}²) ÷ ${c} + ${fmtParen(d)}`;
+          } else if (t === 1) {
+            const r1 = randInt(rng, 7, 17);
+            const r2 = randInt(rng, 4, 13);
+            c = randInt(rng, 3, 9);
+            ans = r1 * c - r2 * r2;
+            expr = `${c}√${r1 * r1} − ${r2}²`;
+          } else if (t === 2) {
+            const p = randInt(rng, 3, 6);
+            a = randInt(rng, -14, -4);
+            b = randInt(rng, 4, 12);
+            ans = (1 << p) + a * b;
+            expr = `2^${p} + ${fmtParen(a)} × ${b}`;
+          } else {
+            const k = pick(rng, [30, 40, 50, 60]);
+            const d1 = randInt(rng, 2, 7);
+            c = randInt(rng, 10, 80);
+            ans = (k - d1) * (k + d1) + c;
+            expr = `(${k - d1} × ${k + d1}) + ${c}`;
+          }
+          return { expr, ans };
+        }
+
+        if (level === 'G10-G12') {
+          if (t === 0) {
+            const e1 = randInt(rng, 2, 5);
+            const e2 = randInt(rng, 1, 3);
+            const val1 = 1 << e1;
+            const val2 = Math.pow(3, e2);
+            ans = e1 * val2 + val1;
+            expr = `log₂(${val1}) × 3^${e2} + ${val1}`;
+          } else if (t === 1) {
+            const n = pick(rng, [4, 5, 6]);
+            const fact = n === 4 ? 24 : n === 5 ? 120 : 720;
+            const div = pick(rng, [3, 4, 6, 8]);
+            c = randInt(rng, 12, 65);
+            ans = fact / div - c;
+            expr = `(${n}! ÷ ${div}) − ${c}`;
+          } else if (t === 2) {
+            const p = randInt(rng, 4, 8);
+            const q = randInt(rng, 2, 4);
+            c = randInt(rng, 5, 25);
+            ans = (1 << p) - Math.pow(3, q) + c;
+            expr = `2^${p} − 3^${q} + ${c}`;
+          } else {
+            // nCr * k + m
+            const n = randInt(rng, 6, 10);
+            const comb2 = (n * (n - 1)) / 2;
+            b = randInt(rng, 2, 6);
+            c = randInt(rng, -20, 40);
+            ans = comb2 * b + c;
+            expr = `(${n} × ${n - 1} ÷ 2) × ${b} + ${fmtParen(c)}`;
+          }
+          return { expr, ans };
+        }
+
+        // G12+
+        if (t === 0) {
+          // Sum of squares 1² + 2² + ... + n²
+          const n = pick(rng, [5, 6, 7, 8, 9, 10]);
+          const sumSq = (n * (n + 1) * (2 * n + 1)) / 6;
+          c = randInt(rng, 10, 60);
+          ans = sumSq - c;
+          expr = `(1² + 2² + … + ${n}²) − ${c}`;
+        } else if (t === 1) {
+          a = randInt(rng, 18, 45);
+          b = randInt(rng, 6, 17);
+          // (a+b)² - 4ab = (a-b)²
+          ans = (a - b) * (a - b);
+          expr = `(${a} + ${b})² − 4 × ${a} × ${b}`;
+        } else if (t === 2) {
+          const n = pick(rng, [5, 6]);
+          const fact = n === 5 ? 120 : 720;
+          const p = randInt(rng, 3, 6);
+          const d1 = pick(rng, [4, 5, 6]);
+          ans = fact / d1 + (1 << p);
+          expr = `(${n}! ÷ ${d1}) + 2^${p}`;
+        } else {
+          a = randInt(rng, 6, 12);
+          b = randInt(rng, 2, a - 1);
+          c = randInt(rng, 10, 50);
+          // (a³ + b³) ÷ (a + b) - c = a² - ab + b² - c
+          ans = a * a - a * b + b * b - c;
+          expr = `(${a}³ + ${b}³) ÷ (${a} + ${b}) − ${c}`;
+        }
+        return { expr, ans };
+      }
+
+      function buildChoices(rng, ans, level) {
+        const set = new Set([ans]);
+        const allowNegative = ['G7-G9', 'G9+', 'G10-G12', 'G12+'].includes(level) || ans < 0;
+        const spread = Math.max(8, Math.round(Math.abs(ans) * 0.2));
+
+        const candidates = [
+          ans + 10,
+          ans - 10,
+          ans + 1,
+          ans - 1,
+          ans + 2,
+          ans - 2,
+          ans + 12,
+          ans - 12,
+          ans + 20,
+          ans - 20
+        ];
+
+        if (allowNegative && ans !== 0) {
+          candidates.push(-ans);
+        }
+
+        let guard = 0;
+        while (set.size < 4 && guard < 60) {
+          guard++;
+          let wrong;
+          if (guard <= candidates.length && rng() < 0.72) {
+            wrong = pick(rng, candidates);
+          } else {
+            const delta = randInt(rng, 1, spread) * (rng() < 0.5 ? 1 : -1);
+            wrong = ans + delta;
+          }
+          if (!allowNegative && wrong < 0) {
+            wrong = Math.abs(wrong) + randInt(rng, 1, 9);
+          }
+          if (wrong !== ans) {
+            set.add(wrong);
+          }
+        }
+
+        while (set.size < 4) {
+          set.add(ans + set.size * 3);
+        }
+
+        const choices = Array.from(set);
+        for (let i = choices.length - 1; i > 0; i--) {
+          const j = Math.floor(rng() * (i + 1));
+          const tmp = choices[i];
+          choices[i] = choices[j];
+          choices[j] = tmp;
+        }
+        return choices;
+      }
+
+      function getQuestionAt(index) {
+        while (state.questionPool.length <= index) {
+          const qIdx = state.questionPool.length;
+          const rng = mulberry32((state.matchSeed + Math.imul(qIdx + 1, 2654435761)) >>> 0);
+          const { op, level } = state.settings;
+          const base = op === 'mixed'
+            ? generateMixedProblem(rng, level)
+            : generateSingleOperationProblem(rng, op, level);
+          const choices = buildChoices(rng, base.ans, level);
+          state.questionPool.push({
+            expr: base.expr,
+            ans: base.ans,
+            choices
+          });
+        }
+        return state.questionPool[index];
+      }
+
+      // --- DOM Elements ---
+      const setupView = document.getElementById('setupView');
+      const arenaView = document.getElementById('arenaView');
+      const resultsView = document.getElementById('resultsView');
+      const headerControls = document.getElementById('headerControls');
+
+      const timeOptions = document.getElementById('timeOptions');
+      const customTimeInput = document.getElementById('customTimeInput');
+      const opOptions = document.getElementById('opOptions');
+      const levelOptions = document.getElementById('levelOptions');
+      const levelDesc = document.getElementById('levelDesc');
+      const modeOptions = document.getElementById('modeOptions');
+      const playerOptions = document.getElementById('playerOptions');
+      const kbdGuideContent = document.getElementById('kbdGuideContent');
+
+      const arenaMetaPills = document.getElementById('arenaMetaPills');
+      const timerDisplay = document.getElementById('timerDisplay');
+      const timerBarFill = document.getElementById('timerBarFill');
+      const playersGrid = document.getElementById('playersGrid');
+
+      const resultsHeadline = document.getElementById('resultsHeadline');
+      const resultsSubmeta = document.getElementById('resultsSubmeta');
+      const resultsSummaryGrid = document.getElementById('resultsSummaryGrid');
+      const historyContainer = document.getElementById('historyContainer');
+
+      // --- Setup UI Sync ---
+      function updateSetupUI() {
+        // Time buttons
+        timeOptions.querySelectorAll('.chip-btn').forEach((btn) => {
+          const val = Number(btn.dataset.time);
+          btn.setAttribute('aria-pressed', String(val === state.settings.durationSec));
+        });
+        if (Number(customTimeInput.value) !== state.settings.durationSec) {
+          customTimeInput.value = state.settings.durationSec;
+        }
+
+        // Operation buttons
+        opOptions.querySelectorAll('.chip-btn').forEach((btn) => {
+          btn.setAttribute('aria-pressed', String(btn.dataset.op === state.settings.op));
+        });
+
+        // Level buttons
+        levelOptions.querySelectorAll('.chip-btn').forEach((btn) => {
+          btn.setAttribute('aria-pressed', String(btn.dataset.level === state.settings.level));
+        });
+        levelDesc.textContent = LEVEL_INFO[state.settings.level] || '';
+
+        // Mode buttons
+        modeOptions.querySelectorAll('.chip-btn').forEach((btn) => {
+          btn.setAttribute('aria-pressed', String(btn.dataset.mode === state.settings.mode));
+        });
+
+        // Player buttons
+        playerOptions.querySelectorAll('.chip-btn').forEach((btn) => {
+          btn.setAttribute('aria-pressed', String(Number(btn.dataset.players) === state.settings.players));
+        });
+
+        renderKbdGuide();
+      }
+
+      function renderKbdGuide() {
+        const pCount = state.settings.players;
+        const isChoice = state.settings.mode === 'choice';
+        const items = [];
+
+        if (isChoice) {
+          if (pCount === 1) {
+            items.push(`
+              <div class="kbd-item">
+                <span class="player-dot" style="background:${PLAYER_COLORS[0]}"></span>
+                <strong>ผู้เล่น 1:</strong> แตะตัวเลือก หรือกด <kbd>1</kbd><kbd>2</kbd><kbd>3</kbd><kbd>4</kbd> หรือ <kbd>A</kbd><kbd>S</kbd><kbd>D</kbd><kbd>F</kbd>
+              </div>
+            `);
+          } else {
+            for (let i = 0; i < pCount; i++) {
+              const keys = CHOICE_KEYS_MULTI[i].labels.map((k) => `<kbd>${k}</kbd>`).join('');
+              items.push(`
+                <div class="kbd-item">
+                  <span class="player-dot" style="background:${PLAYER_COLORS[i]}"></span>
+                  <strong>ผู้เล่น ${i + 1}:</strong> แตะจอ หรือกด ${keys}
+                </div>
+              `);
+            }
+          }
+        } else {
+          // Fill mode
+          if (pCount === 1) {
+            items.push(`
+              <div class="kbd-item">
+                <span class="player-dot" style="background:${PLAYER_COLORS[0]}"></span>
+                <strong>ผู้เล่น 1:</strong> แตะแป้นตัวเลขบนจอ หรือพิมพ์ <kbd>0-9</kbd> <kbd>-</kbd> <kbd>Backspace</kbd> และกด <kbd>Enter</kbd> เพื่อส่ง
+              </div>
+            `);
+          } else {
+            items.push(`
+              <div class="kbd-item">
+                <span class="player-dot" style="background:${PLAYER_COLORS[0]}"></span>
+                <strong>Touch Screen:</strong> ผู้เล่นทั้ง ${pCount} คนแตะแป้นตัวเลขในช่องของตนเองพร้อมกันได้ทันที
+              </div>
+            `);
+            items.push(`
+              <div class="kbd-item">
+                <span class="player-dot" style="background:${PLAYER_COLORS[1]}"></span>
+                <strong>Shared Keyboard:</strong> แถวบน <kbd>0-9</kbd><kbd>-</kbd><kbd>Space</kbd>(ส่ง) สำหรับช่องที่เลือก (<kbd>Tab</kbd> สลับผู้เล่น) • <kbd>Numpad 0-9</kbd><kbd>Enter</kbd> สำหรับผู้เล่น 2
+              </div>
+            `);
+          }
+        }
+
+        kbdGuideContent.innerHTML = items.join('');
+      }
+
+      // --- Setup Listeners ---
+      timeOptions.addEventListener('click', (e) => {
+        const btn = e.target.closest('.chip-btn');
+        if (!btn) return;
+        state.settings.durationSec = Number(btn.dataset.time);
+        updateSetupUI();
+      });
+
+      customTimeInput.addEventListener('input', () => {
+        const raw = parseInt(customTimeInput.value, 10);
+        if (!Number.isNaN(raw) && raw >= 5 && raw <= 900) {
+          state.settings.durationSec = raw;
+          timeOptions.querySelectorAll('.chip-btn').forEach((btn) => {
+            btn.setAttribute('aria-pressed', String(Number(btn.dataset.time) === raw));
+          });
+        }
+      });
+
+      customTimeInput.addEventListener('blur', () => {
+        let raw = parseInt(customTimeInput.value, 10);
+        if (Number.isNaN(raw) || raw < 10) raw = 10;
+        if (raw > 900) raw = 900;
+        state.settings.durationSec = raw;
+        updateSetupUI();
+      });
+
+      opOptions.addEventListener('click', (e) => {
+        const btn = e.target.closest('.chip-btn');
+        if (!btn) return;
+        state.settings.op = btn.dataset.op;
+        updateSetupUI();
+      });
+
+      levelOptions.addEventListener('click', (e) => {
+        const btn = e.target.closest('.chip-btn');
+        if (!btn) return;
+        state.settings.level = btn.dataset.level;
+        updateSetupUI();
+      });
+
+      modeOptions.addEventListener('click', (e) => {
+        const btn = e.target.closest('.chip-btn');
+        if (!btn) return;
+        state.settings.mode = btn.dataset.mode;
+        updateSetupUI();
+      });
+
+      playerOptions.addEventListener('click', (e) => {
+        const btn = e.target.closest('.chip-btn');
+        if (!btn) return;
+        state.settings.players = Number(btn.dataset.players);
+        updateSetupUI();
+      });
+
+      // --- View Switching & Match Lifecycle ---
+      function switchView(nextView) {
+        state.view = nextView;
+        setupView.classList.toggle('hidden', nextView !== 'setup');
+        arenaView.classList.toggle('hidden', nextView !== 'arena');
+        resultsView.classList.toggle('hidden', nextView !== 'results');
+        headerControls.classList.toggle('hidden', nextView === 'setup');
+      }
+
+      function formatClock(ms) {
+        const totalSec = Math.max(0, Math.ceil(ms / 1000));
+        const m = Math.floor(totalSec / 60);
+        const s = totalSec % 60;
+        return String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0');
+      }
+
+      function startMatch() {
+        stopTimer();
+        // Ensure custom time input is valid
+        let sec = parseInt(customTimeInput.value, 10);
+        if (Number.isNaN(sec) || sec < 10) sec = state.settings.durationSec || 90;
+        if (sec > 900) sec = 900;
+        state.settings.durationSec = sec;
+
+        state.matchSeed = (Date.now() ^ Math.floor(Math.random() * 0x7fffffff)) >>> 0;
+        state.questionPool = [];
+        state.timeLeftMs = sec * 1000;
+        state.focusedFillPlayer = 0;
+
+        state.playersData = [];
+        for (let i = 0; i < state.settings.players; i++) {
+          state.playersData.push({
+            id: i,
+            name: `ผู้เล่น ${i + 1}`,
+            qIndex: 0,
+            correct: 0,
+            wrong: 0,
+            typed: '',
+            feedbackText: '',
+            feedbackType: '',
+            history: []
+          });
+        }
+
+        renderArenaShell();
+        switchView('arena');
+        updateTimerUI();
+
+        state.lastTick = performance.now();
+        state.timerInterval = setInterval(() => {
+          const now = performance.now();
+          const dt = now - state.lastTick;
+          state.lastTick = now;
+          state.timeLeftMs -= dt;
+          if (state.timeLeftMs <= 0) {
+            state.timeLeftMs = 0;
+            updateTimerUI();
+            finishMatch();
+          } else {
+            updateTimerUI();
+          }
+        }, 100);
+      }
+
+      function stopTimer() {
+        if (state.timerInterval) {
+          clearInterval(state.timerInterval);
+          state.timerInterval = null;
+        }
+      }
+
+      function updateTimerUI() {
+        const totalMs = state.settings.durationSec * 1000;
+        const pct = totalMs > 0 ? Math.max(0, Math.min(100, (state.timeLeftMs / totalMs) * 100)) : 0;
+        const isUrgent = state.timeLeftMs <= 10000;
+
+        timerDisplay.textContent = formatClock(state.timeLeftMs);
+        timerDisplay.classList.toggle('urgent', isUrgent);
+        timerBarFill.style.width = pct + '%';
+        timerBarFill.classList.toggle('urgent', isUrgent);
+      }
+
+      function renderArenaShell() {
+        const { durationSec, op, level, mode, players } = state.settings;
+        arenaMetaPills.innerHTML = `
+          <span class="meta-pill">ระดับ ${level}</span>
+          <span class="meta-pill">${OP_LABELS[op]}</span>
+          <span class="meta-pill">${mode === 'choice' ? '4 ตัวเลือก' : 'เติมคำตอบ'}</span>
+          <span class="meta-pill">${durationSec} วินาที</span>
+        `;
+
+        playersGrid.className = `players-grid count-${players}`;
+        playersGrid.innerHTML = '';
+
+        for (let p = 0; p < players; p++) {
+          const lane = document.createElement('div');
+          lane.className = 'player-lane';
+          lane.dataset.player = String(p);
+          if (mode === 'fill' && p === state.focusedFillPlayer && players !== 2) {
+            lane.classList.add('kbd-focused');
+          }
+          if (mode === 'fill' && players === 2 && p === 0) {
+            lane.classList.add('kbd-focused');
+          }
+
+          lane.innerHTML = `
+            <div class="lane-header">
+              <div class="player-badge">
+                <span class="player-color-tag"></span>
+                <span>ผู้เล่น ${p + 1}</span>
+              </div>
+              <div class="score-box">
+                <span>ถูก</span>
+                <span class="score-num" id="scoreNum-${p}">0</span>
+                <span>ข้อ</span>
+              </div>
+            </div>
+            <div class="question-box">
+              <div class="q-expr" id="qExpr-${p}"></div>
+              <div class="q-feedback" id="qFeedback-${p}">ข้อที่ 1</div>
+            </div>
+            <div id="inputZone-${p}"></div>
+          `;
+
+          playersGrid.appendChild(lane);
+          renderPlayerInputZone(p);
+          renderPlayerQuestion(p);
+        }
+      }
+
+      function renderPlayerInputZone(p) {
+        const zone = document.getElementById(`inputZone-${p}`);
+        if (!zone) return;
+
+        const { mode, players } = state.settings;
+
+        if (mode === 'choice') {
+          const keyLabels = players === 1
+            ? CHOICE_KEYS_SINGLE.labels
+            : CHOICE_KEYS_MULTI[p].labels;
+
+          zone.innerHTML = `
+            <div class="choices-grid">
+              ${[0, 1, 2, 3].map((cIdx) => `
+                <button type="button" class="choice-btn" data-player="${p}" data-cidx="${cIdx}">
+                  <span class="choice-val" id="choiceVal-${p}-${cIdx}"></span>
+                  <span class="choice-key">${keyLabels[cIdx]}</span>
+                </button>
+              `).join('')}
+            </div>
+          `;
+        } else {
+          let kbdHint = '';
+          if (players === 1) {
+            kbdHint = 'คีย์บอร์ด 0-9 / Enter';
+          } else if (players === 2) {
+            kbdHint = p === 0 ? 'คีย์หลัก 0-9 + Space' : 'Numpad 0-9 + Enter';
+          } else {
+            kbdHint = p === state.focusedFillPlayer ? 'คีย์หลัก (Tab สลับ)' : (p === 1 ? 'Numpad / แตะจอ' : 'แตะจอ / Tab');
+          }
+
+          zone.innerHTML = `
+            <div class="fill-wrap">
+              <div class="answer-screen" data-focus-player="${p}" title="คลิกเพื่อเลือกพิมพ์ด้วยคีย์บอร์ดหลัก">
+                <span class="answer-text" id="ansText-${p}"><span class="answer-placeholder">พิมพ์หรือแตะตัวเลข…</span></span>
+                <span class="kbd-tag" id="kbdTag-${p}">${kbdHint}</span>
+              </div>
+              <div class="numpad-grid">
+                ${['7', '8', '9', '4', '5', '6', '1', '2', '3'].map((d) => `
+                  <button type="button" class="pad-btn" data-player="${p}" data-pad="${d}">${d}</button>
+                `).join('')}
+                <button type="button" class="pad-btn pad-action" data-player="${p}" data-pad="neg">±</button>
+                <button type="button" class="pad-btn" data-player="${p}" data-pad="0">0</button>
+                <button type="button" class="pad-btn pad-action" data-player="${p}" data-pad="del">ลบ</button>
+                <button type="button" class="pad-btn pad-submit" data-player="${p}" data-pad="submit">ส่งคำตอบ</button>
+              </div>
+            </div>
+          `;
+        }
+      }
+
+      function renderPlayerQuestion(p) {
+        const pData = state.playersData[p];
+        const q = getQuestionAt(pData.qIndex);
+        const exprEl = document.getElementById(`qExpr-${p}`);
+        const fbEl = document.getElementById(`qFeedback-${p}`);
+        const scoreEl = document.getElementById(`scoreNum-${p}`);
+
+        if (exprEl) exprEl.textContent = `${q.expr} = ?`;
+        if (scoreEl) scoreEl.textContent = String(pData.correct);
+
+        if (fbEl) {
+          if (pData.feedbackText) {
+            fbEl.textContent = pData.feedbackText;
+            fbEl.className = `q-feedback ${pData.feedbackType}`;
+          } else {
+            fbEl.textContent = `ข้อที่ ${pData.qIndex + 1}`;
+            fbEl.className = 'q-feedback';
+          }
+        }
+
+        if (state.settings.mode === 'choice') {
+          for (let c = 0; c < 4; c++) {
+            const cEl = document.getElementById(`choiceVal-${p}-${c}`);
+            if (cEl) cEl.textContent = fmtNum(q.choices[c]);
+          }
+        } else {
+          updateFillDisplay(p);
+        }
+      }
+
+      function updateFillDisplay(p) {
+        const pData = state.playersData[p];
+        const ansEl = document.getElementById(`ansText-${p}`);
+        if (!ansEl) return;
+        if (!pData.typed) {
+          ansEl.innerHTML = '<span class="answer-placeholder">พิมพ์หรือแตะตัวเลข…</span>';
+        } else {
+          ansEl.textContent = pData.typed.replace('-', '−');
+        }
+      }
+
+      function updateFocusTags() {
+        const { players, mode } = state.settings;
+        if (mode !== 'fill') return;
+        playersGrid.querySelectorAll('.player-lane').forEach((lane) => {
+          const idx = Number(lane.dataset.player);
+          lane.classList.toggle('kbd-focused', idx === state.focusedFillPlayer);
+          const tag = document.getElementById(`kbdTag-${idx}`);
+          if (tag && players >= 3) {
+            tag.textContent = idx === state.focusedFillPlayer
+              ? 'คีย์หลัก (Tab สลับ)'
+              : (idx === 1 ? 'Numpad / แตะจอ' : 'แตะจอ / Tab');
+          }
+        });
+      }
+
+      function flashPlayerLane(p, isOk) {
+        const lane = playersGrid.querySelector(`.player-lane[data-player="${p}"]`);
+        if (!lane) return;
+        lane.classList.remove('flash-ok', 'flash-err');
+        void lane.offsetWidth;
+        lane.classList.add(isOk ? 'flash-ok' : 'flash-err');
+        setTimeout(() => {
+          lane.classList.remove('flash-ok', 'flash-err');
+        }, 220);
+      }
+
+      function submitPlayerAnswer(p, rawValue) {
+        if (state.view !== 'arena' || state.timeLeftMs <= 0) return;
+        const pData = state.playersData[p];
+        if (!pData) return;
+
+        const q = getQuestionAt(pData.qIndex);
+        const isCorrect = Number(rawValue) === q.ans;
+
+        pData.history.push({
+          qNum: pData.qIndex + 1,
+          expr: q.expr,
+          expected: q.ans,
+          given: rawValue,
+          ok: isCorrect
+        });
+
+        if (isCorrect) {
+          pData.correct += 1;
+          pData.feedbackText = `ถูกต้อง (${fmtNum(q.ans)})`;
+          pData.feedbackType = 'ok';
+        } else {
+          pData.wrong += 1;
+          pData.feedbackText = `คำตอบที่ถูกคือ ${fmtNum(q.ans)}`;
+          pData.feedbackType = 'err';
+        }
+
+        pData.qIndex += 1;
+        pData.typed = '';
+        flashPlayerLane(p, isCorrect);
+        renderPlayerQuestion(p);
+      }
+
+      function handlePadInput(p, action) {
+        if (state.view !== 'arena' || state.timeLeftMs <= 0) return;
+        const pData = state.playersData[p];
+        if (!pData) return;
+
+        if (action === 'del') {
+          pData.typed = pData.typed.slice(0, -1);
+          updateFillDisplay(p);
+        } else if (action === 'neg') {
+          if (pData.typed.startsWith('-')) {
+            pData.typed = pData.typed.slice(1);
+          } else if (pData.typed.length < 9) {
+            pData.typed = '-' + pData.typed;
+          }
+          updateFillDisplay(p);
+        } else if (action === 'submit') {
+          if (pData.typed === '' || pData.typed === '-') return;
+          const val = parseInt(pData.typed, 10);
+          if (!Number.isNaN(val)) {
+            submitPlayerAnswer(p, val);
+          }
+        } else if (/^\d$/.test(action)) {
+          const maxDigits = pData.typed.startsWith('-') ? 8 : 7;
+          if (pData.typed.length < maxDigits) {
+            if (pData.typed === '0') pData.typed = action;
+            else if (pData.typed === '-0') pData.typed = '-' + action;
+            else pData.typed += action;
+            updateFillDisplay(p);
+          }
+        }
+      }
+
+      // Pointerdown on arena buttons for crisp simultaneous multi-touch response
+      playersGrid.addEventListener('pointerdown', (e) => {
+        const choiceBtn = e.target.closest('.choice-btn');
+        if (choiceBtn) {
+          e.preventDefault();
+          const p = Number(choiceBtn.dataset.player);
+          const cIdx = Number(choiceBtn.dataset.cidx);
+          const q = getQuestionAt(state.playersData[p].qIndex);
+          submitPlayerAnswer(p, q.choices[cIdx]);
+          return;
+        }
+
+        const padBtn = e.target.closest('.pad-btn');
+        if (padBtn) {
+          e.preventDefault();
+          const p = Number(padBtn.dataset.player);
+          const act = padBtn.dataset.pad;
+          handlePadInput(p, act);
+          return;
+        }
+
+        const focusBox = e.target.closest('[data-focus-player]');
+        if (focusBox) {
+          state.focusedFillPlayer = Number(focusBox.dataset.focusPlayer);
+          updateFocusTags();
+        }
+      });
+
+      // Fallback click for keyboard-activated buttons (Enter/Space when focused via accessibility)
+      playersGrid.addEventListener('click', (e) => {
+        if (e.detail !== 0) return; // already handled by pointerdown
+        const choiceBtn = e.target.closest('.choice-btn');
+        if (choiceBtn) {
+          const p = Number(choiceBtn.dataset.player);
+          const cIdx = Number(choiceBtn.dataset.cidx);
+          const q = getQuestionAt(state.playersData[p].qIndex);
+          submitPlayerAnswer(p, q.choices[cIdx]);
+          return;
+        }
+        const padBtn = e.target.closest('.pad-btn');
+        if (padBtn) {
+          handlePadInput(Number(padBtn.dataset.player), padBtn.dataset.pad);
+        }
+      });
+
+      // --- Shared Keyboard Support ---
+      window.addEventListener('keydown', (e) => {
+        if (state.view === 'results') {
+          if ((e.code === 'Enter' || e.code === 'Space') && document.activeElement.tagName !== 'BUTTON') {
+            e.preventDefault();
+            startMatch();
+          }
+          return;
+        }
+
+        if (state.view !== 'arena') return;
+
+        const { mode, players } = state.settings;
+
+        if (mode === 'choice') {
+          if (players === 1) {
+            let idx = CHOICE_KEYS_SINGLE.codes.indexOf(e.code);
+            if (idx === -1) idx = CHOICE_KEYS_SINGLE.altCodes.indexOf(e.code);
+            if (idx === -1 && e.code.startsWith('Numpad')) {
+              idx = ['Numpad1', 'Numpad2', 'Numpad3', 'Numpad4'].indexOf(e.code);
+            }
+            if (idx !== -1) {
+              e.preventDefault();
+              const q = getQuestionAt(state.playersData[0].qIndex);
+              submitPlayerAnswer(0, q.choices[idx]);
+            }
+          } else {
+            for (let p = 0; p < players; p++) {
+              const idx = CHOICE_KEYS_MULTI[p].codes.indexOf(e.code);
+              if (idx !== -1) {
+                e.preventDefault();
+                const q = getQuestionAt(state.playersData[p].qIndex);
+                submitPlayerAnswer(p, q.choices[idx]);
+                return;
+              }
+            }
+          }
+          return;
+        }
+
+        // Fill-in mode shared keyboard
+        if (e.code === 'Tab' && players > 1) {
+          e.preventDefault();
+          const dir = e.shiftKey ? -1 : 1;
+          state.focusedFillPlayer = (state.focusedFillPlayer + dir + players) % players;
+          updateFocusTags();
+          return;
+        }
+
+        // Numpad routes to Player 2 when multiplayer, or Player 1 when single player
+        const isNumpad = e.code.startsWith('Numpad');
+        if (isNumpad) {
+          const targetP = players >= 2 ? 1 : 0;
+          if (/^Numpad[0-9]$/.test(e.code)) {
+            e.preventDefault();
+            handlePadInput(targetP, e.code.replace('Numpad', ''));
+          } else if (e.code === 'NumpadSubtract') {
+            e.preventDefault();
+            handlePadInput(targetP, 'neg');
+          } else if (e.code === 'NumpadDecimal') {
+            e.preventDefault();
+            handlePadInput(targetP, 'del');
+          } else if (e.code === 'NumpadEnter' || e.code === 'NumpadAdd') {
+            e.preventDefault();
+            handlePadInput(targetP, 'submit');
+          }
+          return;
+        }
+
+        // Main keyboard routes to focusedFillPlayer (default Player 1)
+        const targetMain = players === 1 ? 0 : state.focusedFillPlayer;
+        if (/^Digit[0-9]$/.test(e.code)) {
+          e.preventDefault();
+          handlePadInput(targetMain, e.code.replace('Digit', ''));
+        } else if (e.code === 'Minus') {
+          e.preventDefault();
+          handlePadInput(targetMain, 'neg');
+        } else if (e.code === 'Backspace') {
+          e.preventDefault();
+          handlePadInput(targetMain, 'del');
+        } else if (e.code === 'Enter' || e.code === 'Space') {
+          if (document.activeElement && document.activeElement.tagName === 'BUTTON') return;
+          e.preventDefault();
+          handlePadInput(targetMain, 'submit');
+        }
+      });
+
+      // --- Finish Match & Render Results ---
+      function finishMatch() {
+        stopTimer();
+        renderResults();
+        switchView('results');
+      }
+
+      function renderResults() {
+        const { durationSec, op, level, mode, players } = state.settings;
+        resultsSubmeta.textContent = `ระดับ ${level} • ${OP_LABELS[op]} • ${mode === 'choice' ? '4 ตัวเลือก' : 'เติมคำตอบ'} • เวลา ${durationSec} วินาที`;
+
+        let maxScore = -1;
+        state.playersData.forEach((p) => {
+          if (p.correct > maxScore) maxScore = p.correct;
+        });
+
+        const topPlayers = state.playersData.filter((p) => p.correct === maxScore && maxScore > 0);
+        if (players === 1) {
+          resultsHeadline.textContent = 'สรุปผลการฝึกคิดเลขเร็ว';
+        } else if (topPlayers.length === 1) {
+          resultsHeadline.textContent = `${topPlayers[0].name} ชนะในรอบนี้!`;
+        } else if (topPlayers.length > 1) {
+          resultsHeadline.textContent = `คะแนนเสมอกัน (${maxScore} ข้อ)!`;
+        } else {
+          resultsHeadline.textContent = 'สรุปผลการแข่งขัน';
+        }
+
+        resultsSummaryGrid.innerHTML = state.playersData.map((p) => {
+          const totalAnswered = p.correct + p.wrong;
+          const acc = totalAnswered > 0 ? Math.round((p.correct / totalAnswered) * 100) : 0;
+          const isWinner = players > 1 && p.correct === maxScore && maxScore > 0;
+
+          return `
+            <div class="result-player-card ${isWinner ? 'winner' : ''}">
+              ${isWinner ? `<div class="winner-label">${topPlayers.length > 1 ? 'คะแนนสูงสุดร่วม' : 'ผู้ชนะ'}</div>` : ''}
+              <div class="player-badge">
+                <span class="player-color-tag" style="background:${PLAYER_COLORS[p.id]}"></span>
+                <span>${p.name}</span>
+              </div>
+              <div class="result-big-score">${p.correct} ข้อ</div>
+              <div class="result-detail">ทำทั้งหมด ${totalAnswered} ข้อ • แม่นยำ ${acc}%</div>
+            </div>
+          `;
+        }).join('');
+
+        // Build review table across answered questions
+        const maxAnsweredIdx = state.playersData.reduce((m, p) => Math.max(m, p.history.length), 0);
+        if (maxAnsweredIdx === 0) {
+          historyContainer.innerHTML = `<div class="empty-history">ยังไม่มีข้อที่ตอบในรอบนี้ กด “ทำซ้ำรอบใหม่ทันที” เพื่อเริ่มฝึกอีกครั้ง</div>`;
+          return;
+        }
+
+        const playerHeaders = state.playersData.map((p) => `<th class="num-col">${p.name}</th>`).join('');
+        const rows = [];
+        for (let i = 0; i < maxAnsweredIdx; i++) {
+          const q = getQuestionAt(i);
+          const cells = state.playersData.map((p) => {
+            const h = p.history[i];
+            if (!h) return `<td class="num-col" style="color:var(--subtle)">—</td>`;
+            return `<td class="num-col ${h.ok ? 'status-ok' : 'status-err'}">${fmtNum(h.given)} ${h.ok ? '✓' : '✗'}</td>`;
+          }).join('');
+
+          rows.push(`
+            <tr>
+              <td class="num-col">${i + 1}</td>
+              <td><strong>${q.expr}</strong></td>
+              <td class="num-col"><strong>${fmtNum(q.ans)}</strong></td>
+              ${cells}
+            </tr>
+          `);
+        }
+
+        historyContainer.innerHTML = `
+          <div class="table-scroll">
+            <table class="history-table">
+              <thead>
+                <tr>
+                  <th class="num-col" style="width:60px;">ข้อ</th>
+                  <th>โจทย์</th>
+                  <th class="num-col">เฉลย</th>
+                  ${playerHeaders}
+                </tr>
+              </thead>
+              <tbody>
+                ${rows.join('')}
+              </tbody>
+            </table>
+          </div>
+        `;
+      }
+
+      // --- Action Buttons ---
+      document.getElementById('btnStartGame').addEventListener('click', startMatch);
+      document.getElementById('btnRestartNow').addEventListener('click', startMatch);
+      document.getElementById('btnEndEarly').addEventListener('click', finishMatch);
+      document.getElementById('btnPlayAgain').addEventListener('click', startMatch);
+
+      document.getElementById('btnChangeSettings').addEventListener('click', () => {
+        stopTimer();
+        switchView('setup');
+      });
+
+      document.getElementById('btnBackToSetupTop').addEventListener('click', () => {
+        stopTimer();
+        switchView('setup');
+      });
+
+      // Initialize default UI
+      updateSetupUI();
+    })();
+  </script>
+</body>
+</html>
